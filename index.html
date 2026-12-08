@@ -178,7 +178,7 @@ const CONFIG = {
     { co: "Box", tag: "Growth", what: "Took over growth when it barely existed; doubled the team's charter and brought game mechanics to enterprise SaaS.",
       links: [ { t: "My writing on Medium", href: "https://medium.com/@nevern00b" } ] }
   ],
-  also: "Airbnb, on a 0→1 tiger team for a top company priority across 8M+ listings. Two startups where I led Product as VP, plus an interim VP of Product role.",
+  also: "Airbnb, on a 0→1 tiger team for a top company priority across 8M+ listings. Two startups where I led Product as VP.",
   alsoLinks: [ { t: "Quoted in SHRM", href: "https://www.shrm.org/topics-tools/news/technology/technology-dei-virtual-work-world" } ],
 
   /* Projects: add a new object to this list to add a card. art: "trivia" | "command" | "notebook" | "mic"
@@ -188,9 +188,9 @@ const CONFIG = {
       title: "Deck the Stoops",
       burst: "Party-tested",
       art: "trivia",
-      blurb: "Live trivia for a Brooklyn holiday party. Guests join from their phones with a QR code, the host runs the game from a laptop, and an optional TV view shows the board. Answer matching forgives typos, plurals and \"5\" vs \"five\", and players who refresh rejoin with their points.",
+      blurb: "Live trivia for a Brooklyn holiday party. Guests join from their phones with a QR code, the host runs the game from a laptop, and an optional TV view shows the board. Answer matching forgives typos, plurals and \"5\" vs \"five\", and players who refresh rejoin with their points. Want to try hosting? The host PIN is brooklyn.",
       chips: ["Multiplayer", "Game design", "Node.js", "Built with Claude"],
-      links: [ { label: "Play it", href: "https://ho-ho-trivia.onrender.com/", style: "mag" }, { label: "Code", href: "https://github.com/nevern00b/trivia", style: "ghost" } ]
+      links: [ { label: "Player view", href: "https://ho-ho-trivia.onrender.com/", style: "mag" }, { label: "Host view", href: "https://ho-ho-trivia.onrender.com/host", style: "teal" }, { label: "Code", href: "https://github.com/nevern00b/trivia", style: "ghost" } ]
     },
     {
       title: "Command Center",
@@ -205,10 +205,11 @@ const CONFIG = {
   ],
 
   writing: {
-    title: "Never Noob",
-    sub: "Writing from my time leading Self Serve at Box: how game mechanics make enterprise software something people actually want to use.",
+    title: "Product Writing",
+    sub: "On AI product building, plus Never Noob, my Medium series from leading Self Serve at Box on making enterprise software people actually want to use.",
     // Swap each href for the post's own URL when you have it
     posts: [
+      { k: "AI", t: "On AI modality", href: "https://lnkd.in/p/eBAvdVcs" },
       { k: "B2B", t: "7 Ways to Apply Gamification to B2B", href: "https://medium.com/@nevern00b" },
       { k: "Basics", t: "How do we define Gamification?", href: "https://medium.com/@nevern00b" },
       { k: "Value", t: "What can Gamification do for me?", href: "https://medium.com/@nevern00b" }
@@ -317,7 +318,7 @@ const writing = `<div class="sec" id="writing"><h2>Writing &amp; Talks</h2></div
 </div>`;
 
 const contact = `<section class="panel contact" id="contact">
-  <div><h2>Got a zero-to-one?</h2><p>I'm talking with teams building early-stage AI products. Email or LinkedIn is the best way to reach me.</p></div>
+  <div><h2>Want to work together?</h2><p>I'm talking with teams building early-stage AI products. Email or LinkedIn is the best way to reach me.</p></div>
   <div class="cta">${A("Email me", C.links.email, "")}${A("LinkedIn", C.links.linkedin, "ghost")}${A("GitHub", C.links.github, "ghost")}</div>
 </section>
 <footer>© ${new Date().getFullYear()} ${esc(C.name)} · Built with Claude</footer>`;
