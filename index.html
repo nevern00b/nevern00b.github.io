@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rey Fayyaz — Product Leader</title>
+<meta name="description" content="Product leader with 16+ years taking products 0→1 at Instagram, Airbnb, Asana and Box. Portfolio of recent AI builds, writing and talks.">
+<meta property="og:title" content="Rey Fayyaz — Product Leader">
+<meta property="og:description" content="0→1 product leader. Recent AI builds, writing on enterprise gamification, and talks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* ============================================================
+   EDIT ME: every link and blurb lives in the CONFIG script at
+   the bottom of this file. You shouldn't need to touch the CSS.
+   ============================================================ */
+:root{
+  --ink:#121212; --paper:#FFF7E6; --mag:#E5007D; --teal:#00B3C7; --yel:#FFD23F;
+  --pur:#6B3FA0; --blu:#2E86DE; --org:#FF6B1A; --mint:#D2F5C8; --sky:#D3ECFF;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:Inter,system-ui,-apple-system,sans-serif; color:var(--ink); line-height:1.55;
+  background:#FBF8F2;
+}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:22px 20px 70px}
+.panel{background:#fff;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:10px;position:relative}
+.bang{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.01em;font-weight:400}
+.comic{font-family:Inter,sans-serif;font-weight:700}
+.dots{background-image:radial-gradient(rgba(0,0,0,.13) 1.5px, transparent 1.7px);background-size:9px 9px}
+
+/* nav */
+nav{display:flex;align-items:center;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+nav .mark{font-family:"Space Grotesk",Inter,sans-serif;font-size:28px;letter-spacing:-.01em;text-decoration:none;margin-right:auto;
+  background:none;color:var(--ink);padding:0;font-weight:700;font-size:22px}
+nav a.nl{font-family:Inter,sans-serif;font-weight:500;font-size:15px;text-decoration:none;padding:4px 10px;border:2px solid transparent;border-radius:20px}
+nav a.nl:hover{border-color:var(--ink);background:#fff}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.35fr 1fr;overflow:hidden;margin-bottom:34px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.hero .left{padding:40px 38px 36px;border-right:2px solid var(--ink)}
+@media(max-width:860px){.hero .left{border-right:0;border-bottom:2px solid var(--ink)}}
+.issue{display:inline-block;font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.01em;font-size:17px;background:var(--yel);border:2px solid var(--ink);padding:2px 10px;margin-bottom:14px;transform:rotate(-1.5deg)}
+.hero h1{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.03em;font-size:clamp(42px,6vw,68px);line-height:1;margin:0 0 8px;color:var(--ink)}
+.hero h1 span{color:var(--mag)}
+.hero .role{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;font-size:clamp(19px,2.4vw,24px);margin:0 0 18px;color:#555}
+.hero .headline{font-size:17px;font-weight:400;margin:0 0 26px;max-width:560px;color:#2a2a2a}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;font-family:Inter,sans-serif;font-weight:600;font-size:15px;text-decoration:none;border:2px solid var(--ink);
+  background:var(--yel);padding:9px 18px;box-shadow:2px 2px 0 var(--ink);border-radius:8px;transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.mag{background:var(--mag);color:#fff}.btn.teal{background:var(--teal)}.btn.ghost{background:#fff}
+
+.hero .right{background:var(--teal);padding:26px;display:flex;flex-direction:column;justify-content:center;gap:16px;position:relative}
+.hero .right:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1.4px, transparent 1.6px);background-size:12px 12px;pointer-events:none}
+.bubble{position:relative;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:14px 18px;font-family:Inter,sans-serif;font-weight:600;font-size:16px;line-height:1.35;z-index:1}
+.bubble:after{content:"";position:absolute;left:34px;bottom:-22px;border:11px solid transparent;border-top:14px solid var(--ink)}
+.bubble:before{content:"";position:absolute;left:37px;bottom:-15px;border:8px solid transparent;border-top:11px solid #fff;z-index:2}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px;z-index:1}
+.stat{background:#fff;border:2px solid var(--ink);padding:12px 14px;border-radius:8px}
+.stat .n{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:34px;line-height:1;letter-spacing:-.01em}
+.stat .l{font-size:12.5px;font-weight:600;line-height:1.3}
+.slinks{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.slinks a{font-size:11.5px;font-weight:700;text-decoration:none;border:2px solid var(--ink);border-radius:20px;padding:0 7px;background:var(--paper)}
+.slinks a:hover{background:var(--yel)}
+.stat:nth-child(1) .n{color:var(--mag)}.stat:nth-child(2) .n{color:var(--blu)}.stat:nth-child(3) .n{color:var(--pur)}.stat:nth-child(4) .n{color:var(--org)}
+
+/* section headers */
+.sec{margin:44px 0 18px;display:flex;align-items:center;gap:14px}
+.sec h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.02em;font-size:30px;margin:0;line-height:1.1;
+  padding-bottom:4px;border-bottom:4px solid var(--mag)}
+.sec .cap{font-size:15px;color:#666}
+
+/* origin strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:860px){.strip{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.strip{grid-template-columns:1fr}}
+.frame{padding:16px 16px 18px}
+.frame .co{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:22px;letter-spacing:-.01em;line-height:1;margin-bottom:6px}
+.frame .what{font-size:14.5px}
+.frame .tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#555;margin-bottom:6px}
+.frame{border-top:6px solid var(--c)}.frame:nth-child(1){--c:var(--teal)}.frame:nth-child(1) .tag{color:#008C9C}.frame:nth-child(2){--c:var(--blu)}.frame:nth-child(3){--c:#3BAA5C}.frame:nth-child(4){--c:var(--pur)}
+.also{margin-top:14px;padding:12px 16px;font-size:14.5px}
+.also .inl{font-weight:600;color:var(--mag);margin-left:6px}
+.plinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.plinks a{font-size:12px;font-weight:600;text-decoration:none;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:1px 9px;box-shadow:2px 2px 0 var(--ink)}
+.plinks a:hover{background:var(--yel)}
+.also b{font-weight:700;color:var(--mag);margin-right:6px}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}}
+.card{display:flex;flex-direction:column;overflow:hidden}
+.card .art{height:170px;border-bottom:2px solid var(--ink);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.card .art svg{width:100%;height:100%;display:block}
+.card .art.vid{height:auto;aspect-ratio:16/9;background:var(--ink)}
+.card .art video{width:100%;height:100%;display:block;object-fit:cover}
+.card .burst{position:absolute;top:12px;left:12px;font-size:12px;font-weight:700;background:#fff;border:2px solid var(--ink);padding:2px 10px;border-radius:20px}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.02em;font-size:24px;line-height:1;margin:0}
+.card p{margin:0;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;font-weight:600;border:2px solid var(--ink);border-radius:20px;padding:1px 9px;background:var(--paper)}
+.card .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.card .links .btn{font-size:14px;padding:7px 14px}
+
+.soon{grid-column:1/-1;border-style:dashed;border-color:rgba(0,0,0,.35);box-shadow:none;background:transparent;display:flex;align-items:center;justify-content:center;min-height:80px;text-align:center;padding:16px;color:#666}
+.soon .bang{font-size:20px;font-weight:700;display:block;margin-bottom:4px}
+
+/* writing + talks */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:780px){.two{grid-template-columns:1fr}}
+.list{padding:20px 22px}
+.list h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.02em;font-size:24px;margin:0 0 4px}
+.list .sub{font-size:14.5px;margin:0 0 14px;opacity:.85}
+.list ul{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:8px}
+.list li a{display:flex;gap:10px;align-items:baseline;text-decoration:none;padding:9px 12px;border:1.5px solid rgba(0,0,0,.25);border-radius:8px;background:#fff;transition:transform .08s}
+.list li a:hover{transform:translateX(4px);background:#fff}
+.list li .k{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mag);white-space:nowrap;min-width:64px}
+.list li .t{font-weight:600;font-size:14.5px}
+.list.writing{background:#FFF5FA}.list.talks{background:#F1F8FF}
+
+/* contact */
+.contact{margin-top:46px;background:var(--mag);color:#fff;padding:34px;display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center;overflow:hidden}
+@media(max-width:780px){.contact{grid-template-columns:1fr}}
+
+.contact h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.02em;font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 10px}
+.contact p{margin:0;font-size:16px;position:relative}
+.contact .cta{justify-content:flex-end;position:relative}
+@media(max-width:780px){.contact .cta{justify-content:flex-start}}
+.contact .btn{color:var(--ink)}
+footer{margin-top:26px;text-align:center;font-size:13px;color:#777}
+
+.todo{outline:2px dashed var(--org);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+/* ============================================================
+   CONFIG — edit this block to update the page.
+   Anything marked TODO still needs your real link or copy.
+   Set showTodos:false before you publish to hide the orange
+   dashed outlines on unfinished links.
+   ============================================================ */
+const CONFIG = {
+  showTodos: false,
+  name: "Rey Fayyaz",
+  role: "Product Leader",
+  headline: "Product leader with 16+ years shipping 0→1 products at Instagram, Airbnb, Asana, and Box. I build and scale product teams, lead AI-powered product development, and have driven multi-million-dollar revenue growth through user-backed strategy and experimentation.",
+  bubble: "Happy to chat about early-stage AI products and finding the right problems to solve.",
+  links: {
+    linkedin: "https://www.linkedin.com/in/rfayyaz/",
+    medium:   "https://medium.com/@nevern00b",
+    email:    "mailto:reyana.fayyaz@gmail.com",
+    github:   "https://github.com/nevern00b",
+    resume:   ""                                          // optional: link to a PDF; leave "" to hide
+  },
+  stats: [
+    { n: "16+", l: "years in product" },
+    { n: "+32%", l: "conversion from onboarding work at Box" },
+    { n: "3", l: "patents from my work at Asana", links: [ { t: "’045", href: "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11553045" }, { t: "’107", href: "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11676107" }, { t: "’896", href: "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12093896" } ] },
+    { n: "20+", l: "A/B tests a quarter, growth at Box" }
+  ],
+  origin: [
+    { co: "Intuit", tag: "Now", what: "Driving 0→1 AI product: taking AI-first workflow products from idea to launch." },
+    { co: "Instagram", tag: "0→1", what: "Built and market-tested an early version of a messaging and media feature; a later version shipped as Instants.",
+      links: [ { t: "Launch post", href: "https://about.instagram.com/blog/announcements/introducing-instants-for-sharing-in-the-moment" }, { t: "TechCrunch", href: "https://techcrunch.com/2026/05/13/instagrams-new-instants-feature-combines-elements-from-snapchat-and-bereal/" } ] },
+    { co: "Asana", tag: "0→1 · Growth", what: "Launched Project Overview, the headline feature for Asana's Marketing Moment.",
+      links: [ { t: "Asana blog", href: "https://asana.com/inside-asana/clarity-through-context" }, { t: "Press", href: "https://techrseries.com/news/context-for-clarity-get-distributed-teams-on-the-same-page-with-asana/" } ] },
+    { co: "Box", tag: "Growth", what: "Took over growth when it barely existed; doubled the team's charter and brought game mechanics to enterprise SaaS.",
+      links: [ { t: "My writing on Medium", href: "https://medium.com/@nevern00b" } ] }
+  ],
+  also: "Airbnb, on a 0→1 tiger team for a top company priority across 8M+ listings. Two startups where I led Product as VP, plus an interim VP of Product role.",
+  alsoLinks: [ { t: "Quoted in SHRM", href: "https://www.shrm.org/topics-tools/news/technology/technology-dei-virtual-work-world" } ],
+
+  /* Projects: add a new object to this list to add a card. art: "trivia" | "command" | "notebook" | "mic"
+     Add video:"media/file.mp4" (and poster:"media/frame.jpg") to show a video instead of the art. */
+  projects: [
+    {
+      title: "Deck the Stoops",
+      burst: "Party-tested",
+      art: "trivia",
+      blurb: "Live trivia for a Brooklyn holiday party. Guests join from their phones with a QR code, the host runs the game from a laptop, and an optional TV view shows the board. Answer matching forgives typos, plurals and \"5\" vs \"five\", and players who refresh rejoin with their points.",
+      chips: ["Multiplayer", "Game design", "Node.js", "Built with Claude"],
+      links: [ { label: "Play it", href: "https://ho-ho-trivia.onrender.com/", style: "mag" }, { label: "Code", href: "https://github.com/nevern00b/trivia", style: "ghost" } ]
+    },
+    {
+      title: "Command Center",
+      burst: "60-sec demo",
+      art: "command",
+      video: "media/command-center-demo.mp4",
+      poster: "media/command-center-poster.jpg",
+      blurb: "A personal operating system that reads email and calendar, ranks what's urgent, tracks what's blocked and who it's waiting on, and drafts replies in my own voice. The demo runs on invented data.",
+      chips: ["Agentic workflow", "Prioritization", "Email + calendar"],
+      links: []
+    }
+  ],
+
+  writing: {
+    title: "Never Noob",
+    sub: "Writing from my time leading Self Serve at Box: how game mechanics make enterprise software something people actually want to use.",
+    // Swap each href for the post's own URL when you have it
+    posts: [
+      { k: "B2B", t: "7 Ways to Apply Gamification to B2B", href: "https://medium.com/@nevern00b" },
+      { k: "Basics", t: "How do we define Gamification?", href: "https://medium.com/@nevern00b" },
+      { k: "Value", t: "What can Gamification do for me?", href: "https://medium.com/@nevern00b" }
+    ]
+  },
+  talks: {
+    title: "Talks & Videos",
+    sub: "Fireside chats, talks and features. More on my LinkedIn.",
+    // Add talks here to list them, e.g. { k: "Talk", t: "Title · Event", href: "https://..." }
+    items: [
+      { k: "Fireside", t: "Fireside chat at Asana · Product School", href: "https://www.youtube.com/watch?v=QaC8yFGl2rM" },
+      { k: "Talk", t: "Growth at Box", href: "https://www.youtube.com/watch?v=VJJ21t_JktQ" },
+      { k: "Feature", t: "Featured by Supra", href: "https://www.linkedin.com/feed/update/urn:li:activity:7064975407632003072/" },
+      { k: "Post", t: "Product at Kudoboard", href: "https://www.linkedin.com/feed/update/urn:li:activity:7004213926502498304/" }
+    ]
+  }
+};
+</script>
+
+<script>
+(function(){
+"use strict";
+const C = CONFIG;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isTodo = h => !h || /TODO/.test(h);
+const href = h => isTodo(h) ? "#" : esc(h);
+const todoCls = h => (C.showTodos && isTodo(h)) ? " todo" : "";
+const ext = h => (!isTodo(h) && /^https?:/.test(h)) ? ' target="_blank" rel="noopener"' : "";
+const A = (label, h, style) => `<a class="btn ${style||""}${todoCls(h)}" href="${href(h)}"${ext(h)}>${esc(label)}</a>`;
+
+const ART = {
+  trivia: `<svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice"><rect width="400" height="170" fill="#6B3FA0"/>
+    <g opacity=".14" fill="#fff">${[...Array(60)].map((_,i)=>`<circle cx="${(i%15)*28+8}" cy="${Math.floor(i/15)*44+10}" r="2"/>`).join("")}</g>
+    <circle cx="200" cy="85" r="46" fill="#FFD23F" stroke="#121212" stroke-width="3"/>
+    <text x="200" y="104" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-weight="700" font-size="56" fill="#121212">?</text>
+    <rect x="44" y="64" width="92" height="42" rx="8" fill="#fff" stroke="#121212" stroke-width="3"/><text x="90" y="92" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-weight="700" font-size="18" fill="#121212">A</text>
+    <rect x="264" y="64" width="92" height="42" rx="8" fill="#00B3C7" stroke="#121212" stroke-width="3"/><text x="310" y="92" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-weight="700" font-size="18" fill="#121212">B</text></svg>`,
+  command: `<svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="mv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00B3C7"/><stop offset="1" stop-color="#E5007D"/></linearGradient></defs>
+    <rect width="400" height="170" fill="url(#mv)"/>
+    <rect x="40" y="22" width="320" height="130" rx="6" fill="#fff" stroke="#121212" stroke-width="4"/>
+    <rect x="40" y="22" width="320" height="24" rx="6" fill="#121212"/><circle cx="56" cy="34" r="4" fill="#FF6B1A"/><circle cx="70" cy="34" r="4" fill="#FFD23F"/><circle cx="84" cy="34" r="4" fill="#00B3C7"/>
+    <rect x="56" y="58" width="80" height="80" fill="#FFE3F1" stroke="#121212" stroke-width="3"/><text x="96" y="84" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-weight="700" font-size="15">ACT NOW</text>
+    <rect x="64" y="94" width="64" height="8" fill="#E5007D"/><rect x="64" y="108" width="50" height="8" fill="#E5007D" opacity=".6"/><rect x="64" y="122" width="58" height="8" fill="#E5007D" opacity=".35"/>
+    <rect x="150" y="58" width="80" height="80" fill="#D3ECFF" stroke="#121212" stroke-width="3"/><text x="190" y="84" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-weight="700" font-size="15">BLOCKED</text>
+    <rect x="158" y="94" width="60" height="8" fill="#2E86DE"/><rect x="158" y="108" width="44" height="8" fill="#2E86DE" opacity=".6"/>
+    <rect x="244" y="58" width="100" height="80" fill="#D2F5C8" stroke="#121212" stroke-width="3"/><text x="294" y="84" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-weight="700" font-size="15">DRAFTED</text>
+    <path d="M258 98 h70 M258 110 h56 M258 122 h64" stroke="#121212" stroke-width="3" stroke-linecap="round"/></svg>`,
+  notebook: `<svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice"><rect width="400" height="170" fill="#FF6B1A"/></svg>`,
+  mic: `<svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice"><rect width="400" height="170" fill="#2E86DE"/></svg>`
+};
+
+const nav = `<nav>
+  <a class="mark" href="#top">${esc(C.name)}</a>
+  <a class="nl" href="#work">Work</a><a class="nl" href="#builds">Builds</a><a class="nl" href="#writing">Writing &amp; Talks</a><a class="nl" href="#contact">Contact</a>
+</nav>`;
+
+const hero = `<section class="panel hero" id="top">
+  <div class="left">
+    <h1>${esc(C.name)}<span>.</span></h1>
+    <p class="role">${esc(C.role)}</p>
+    <p class="headline">${esc(C.headline)}</p>
+    <div class="cta">
+      ${A("See the builds", "#builds", "mag")}
+      ${A("LinkedIn", C.links.linkedin, "teal")}
+      ${C.links.resume ? A("Résumé", C.links.resume, "ghost") : ""}
+    </div>
+  </div>
+  <div class="right">
+    <div class="bubble">${esc(C.bubble)}</div>
+    <div class="stats">${C.stats.map(s=>`<div class="stat"><div class="n">${esc(s.n)}</div><div class="l">${esc(s.l)}</div>${s.links?`<div class="slinks">${s.links.map(l=>`<a href="${href(l.href)}"${ext(l.href)}>${esc(l.t)} ↗</a>`).join("")}</div>`:""}</div>`).join("")}</div>
+  </div>
+</section>`;
+
+const origin = `<div class="sec" id="work"><h2>Experience</h2><span class="cap">Selected 0→1 and growth work.</span></div>
+<div class="strip">${C.origin.map(o=>`<div class="panel frame${o.now?" now":""}"><span class="tag">${esc(o.tag)}</span><div class="co">${esc(o.co)}</div><div class="what">${esc(o.what)}</div>${o.links?`<div class="plinks">${o.links.map(l=>`<a href="${href(l.href)}"${ext(l.href)}>${esc(l.t)} ↗</a>`).join("")}</div>`:""}</div>`).join("")}</div>
+<div class="panel also"><b>Also:</b>${esc(C.also)}${(C.alsoLinks||[]).map(l=>` <a class="inl" href="${href(l.href)}"${ext(l.href)}>${esc(l.t)} ↗</a>`).join("")}</div>`;
+
+const card = p => `<article class="panel card">
+  <div class="art${p.video?" vid":""}">${p.video ? `<video controls playsinline preload="none"${p.poster?` poster="${esc(p.poster)}"`:""} aria-label="${esc(p.title)} demo video"><source src="${esc(p.video)}" type="video/mp4"></video>` : (ART[p.art]||ART.mic)}<span class="burst">${esc(p.burst)}</span></div>
+  <div class="body">
+    <h3>${esc(p.title)}</h3>
+    <p${C.showTodos && /TODO/.test(p.blurb) ? ' class="todo"' : ""}>${esc(p.blurb)}</p>
+    <div class="chips">${(p.chips||[]).map(c=>`<span class="chip">${esc(c)}</span>`).join("")}</div>
+    <div class="links">${(p.links||[]).map(l=>A(l.label,l.href,l.style)).join("")}</div>
+  </div>
+</article>`;
+
+const builds = `<div class="sec" id="builds"><h2>Recent Builds</h2><span class="cap">Prototypes I designed and shipped myself.</span></div>
+<div class="grid">${C.projects.map(card).join("")}
+  <div class="panel soon"><div><span class="bang">More builds coming soon.</span></div></div>
+</div>`;
+
+const li = x => `<li><a class="${todoCls(x.href).trim()}" href="${href(x.href)}"${ext(x.href)}><span class="k">${esc(x.k)}</span><span class="t">${esc(x.t)}</span></a></li>`;
+const writing = `<div class="sec" id="writing"><h2>Writing &amp; Talks</h2></div>
+<div class="two">
+  <div class="panel list writing">
+    <h3>${esc(C.writing.title)}</h3><p class="sub">${esc(C.writing.sub)}</p>
+    <ul>${C.writing.posts.map(li).join("")}</ul>
+    ${A("Read Never Noob on Medium", C.links.medium, "mag")}
+  </div>
+  <div class="panel list talks">
+    <h3>${esc(C.talks.title)}</h3><p class="sub">${esc(C.talks.sub)}</p>
+    ${C.talks.items.length ? `<ul>${C.talks.items.map(li).join("")}</ul>` : ""}
+    ${A(C.talks.items.length ? "More on LinkedIn" : "Watch on LinkedIn", C.links.linkedin, "teal")}
+  </div>
+</div>`;
+
+const contact = `<section class="panel contact" id="contact">
+  <div><h2>Got a zero-to-one?</h2><p>I'm talking with teams building early-stage AI products. Email or LinkedIn is the best way to reach me.</p></div>
+  <div class="cta">${A("Email me", C.links.email, "")}${A("LinkedIn", C.links.linkedin, "ghost")}${A("GitHub", C.links.github, "ghost")}</div>
+</section>
+<footer>© ${new Date().getFullYear()} ${esc(C.name)} · Built with Claude</footer>`;
+
+document.getElementById("app").innerHTML = nav + hero + origin + builds + writing + contact;
+})();
+</script>
+</body>
+</html>
