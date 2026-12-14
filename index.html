@@ -99,7 +99,7 @@ nav a.nl:hover{border-color:var(--ink);background:#fff}
 .card .art{height:170px;border-bottom:2px solid var(--ink);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .card .art svg{width:100%;height:100%;display:block}
 .card .art.vid{height:auto;aspect-ratio:16/9;background:var(--ink)}
-.card .art video{width:100%;height:100%;display:block;object-fit:cover}
+.card .art video,.card .art img{width:100%;height:100%;display:block;object-fit:cover;object-position:center}
 .card .burst{position:absolute;top:12px;left:12px;font-size:12px;font-weight:700;background:#fff;border:2px solid var(--ink);padding:2px 10px;border-radius:20px}
 .card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
 .card h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.02em;font-size:24px;line-height:1;margin:0}
@@ -109,7 +109,7 @@ nav a.nl:hover{border-color:var(--ink);background:#fff}
 .card .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
 .card .links .btn{font-size:14px;padding:7px 14px}
 
-.soon{grid-column:1/-1;border-style:dashed;border-color:rgba(0,0,0,.35);box-shadow:none;background:transparent;display:flex;align-items:center;justify-content:center;min-height:80px;text-align:center;padding:16px;color:#666}
+.soon{border-style:dashed;border-color:rgba(0,0,0,.35);box-shadow:none;background:transparent;display:flex;align-items:center;justify-content:center;min-height:80px;text-align:center;padding:16px;color:#666}
 .soon .bang{font-size:20px;font-weight:700;display:block;margin-bottom:4px}
 
 /* writing + talks */
@@ -201,6 +201,30 @@ const CONFIG = {
       blurb: "A personal operating system that reads email and calendar, ranks what's urgent, tracks what's blocked and who it's waiting on, and drafts replies in my own voice. The demo runs on invented data.",
       chips: ["Agentic workflow", "Prioritization", "Email + calendar"],
       links: []
+    },
+    {
+      title: "Countdown to Christmas",
+      burst: "Made for my son",
+      img: "media/countdown-poster.jpg",
+      blurb: "A kids' advent calendar: 25 doors over a snowy night, each hiding an original cartoon character with a Christmas joke, read aloud at the tap of a button. Every door opens, and opened doors are remembered.",
+      chips: ["Kids", "Voice", "Built with Claude"],
+      links: [ { label: "Open the calendar", href: "countdown/", style: "mag" } ]
+    },
+    {
+      title: "Three Horses",
+      burst: "Made for my son",
+      img: "media/three-horses-poster.jpg",
+      blurb: "A virtual pet game for little kids. Move three cartoon horses between a mountain, a meadow and a beach pool, feed and brush them, and listen to them chat. The Adventure button opens a world map of short rescue stories, a tap race, a pizza-matching contest and a fairytale hide-and-seek.",
+      chips: ["Kids", "Game design", "Built with Claude"],
+      links: [ { label: "Play it", href: "games/three-horses/", style: "mag" } ]
+    },
+    {
+      title: "Detective Flamingo",
+      burst: "Made for my son",
+      img: "media/detective-flamingo-poster.jpg",
+      blurb: "A film-noir whodunit for early readers. A tired flamingo private eye in rainy Miami takes on The Case of the Lost Sock. Kids tap clues to crack it, and every clue word opens a reading card that sounds the word out, so solving the case doubles as phonics practice.",
+      chips: ["Kids", "Reading", "Voice", "Built with Claude"],
+      links: [ { label: "Play it", href: "games/detective-flamingo/", style: "mag" } ]
     }
   ],
 
@@ -288,7 +312,7 @@ const origin = `<div class="sec" id="work"><h2>Experience</h2><span class="cap">
 <div class="panel also"><b>Also:</b>${esc(C.also)}${(C.alsoLinks||[]).map(l=>` <a class="inl" href="${href(l.href)}"${ext(l.href)}>${esc(l.t)} ↗</a>`).join("")}</div>`;
 
 const card = p => `<article class="panel card">
-  <div class="art${p.video?" vid":""}">${p.video ? `<video controls playsinline preload="none"${p.poster?` poster="${esc(p.poster)}"`:""} aria-label="${esc(p.title)} demo video"><source src="${esc(p.video)}" type="video/mp4"></video>` : (ART[p.art]||ART.mic)}<span class="burst">${esc(p.burst)}</span></div>
+  <div class="art${p.video||p.img?" vid":""}">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.title)} screenshot" loading="lazy">` : p.video ? `<video controls playsinline preload="none"${p.poster?` poster="${esc(p.poster)}"`:""} aria-label="${esc(p.title)} demo video"><source src="${esc(p.video)}" type="video/mp4"></video>` : (ART[p.art]||ART.mic)}<span class="burst">${esc(p.burst)}</span></div>
   <div class="body">
     <h3>${esc(p.title)}</h3>
     <p${C.showTodos && /TODO/.test(p.blurb) ? ' class="todo"' : ""}>${esc(p.blurb)}</p>
