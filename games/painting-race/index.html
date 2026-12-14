@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Kiwi's painting race</title>
+<title>My Loving Painting</title>
 <meta name="claude:search" content="A landscape browser racing game for kids that teaches art history. A boy named Kiwi walks through a museum of ten paintings, reads a short intro about each artist and era, then races three rivals through worlds inspired by Van Gogh, Seurat, Hokusai, pop art, Joan Mitchell, drip painting, repeated pop portraits, Sonia Delaunay and Georgia O'Keeffe. Swipe up to jump and tap the paint palette to use power-ups.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
@@ -15,8 +15,8 @@ canvas{display:block;touch-action:none;outline:none}
 @media (orientation:portrait) and (pointer:coarse){#rot{display:flex}}
 @media (prefers-reduced-motion:reduce){#rot svg{animation:none;transform:rotate(-90deg)}}
 </style></head><body>
-<canvas id="c" tabindex="0" aria-label="Kiwi's painting race game"></canvas>
-<div id="rot"><svg viewBox="0 0 100 100"><rect x="30" y="8" width="40" height="84" rx="8" fill="#fff4d6"/><rect x="35" y="16" width="30" height="64" rx="3" fill="#2f5a9c"/><circle cx="50" cy="86" r="3" fill="#6e1f2e"/></svg><div>Turn your phone sideways<br>to play Kiwi's painting race!</div></div>
+<canvas id="c" tabindex="0" aria-label="My Loving Painting game"></canvas>
+<div id="rot"><svg viewBox="0 0 100 100"><rect x="30" y="8" width="40" height="84" rx="8" fill="#fff4d6"/><rect x="35" y="16" width="30" height="64" rx="3" fill="#2f5a9c"/><circle cx="50" cy="86" r="3" fill="#6e1f2e"/></svg><div>Turn your phone sideways<br>to play My Loving Painting!</div></div>
 <script>
 {
 const W=960,H=540,LANES=[380,412,444,476],LO=l=>(3-l)*20,KX=250,TL=10000,PI=Math.PI,TAU=PI*2;
@@ -387,7 +387,7 @@ function drawMuseum(g,t){const mx=museumCam();
  g.fillStyle='#a8683a';g.fillRect(0,400,W,140);let y=400;[22,28,36,44,52].forEach((h,i)=>{g.fillStyle=i%2?'#9a5e33':'#b07040';g.fillRect(0,y,W,h);g.fillStyle='rgba(0,0,0,.18)';g.fillRect(0,y,W,2);const step=150+i*30;for(let x=-((mx*(.8+i*.1)+i*70)%step);x<W;x+=step)g.fillRect(x,y,2,h);y+=h});
  // door + title sign
  const dx=-mx;g.fillStyle='#3a1018';g.beginPath();g.moveTo(dx+20,400);g.lineTo(dx+20,230);g.arc(dx+80,230,60,PI,TAU);g.lineTo(dx+140,400);g.fill();g.strokeStyle='#d9a72e';g.lineWidth=5;g.stroke();g.fillStyle='#fff4d6';g.fillRect(dx+77,240,6,160);
- g.fillStyle='#2b0f16';rr(g,dx+165,90,200,150,12);g.fill();g.strokeStyle='#d9a72e';g.lineWidth=4;g.stroke();text(g,"Kiwi's",dx+265,125,30,'#ffd23f');text(g,'Painting Race',dx+265,160,30,'#fff4d6');g.font=`600 15px ${FONT}`;g.fillStyle='#f2d6a0';g.fillText('Tap a painting',dx+265,198);g.fillText('to jump inside!',dx+265,217);
+ g.fillStyle='#2b0f16';rr(g,dx+165,90,200,150,12);g.fill();g.strokeStyle='#d9a72e';g.lineWidth=4;g.stroke();text(g,'My Loving',dx+265,125,30,'#ffd23f');text(g,'Painting',dx+265,160,30,'#fff4d6');g.font=`600 15px ${FONT}`;g.fillStyle='#f2d6a0';g.fillText('Tap a painting',dx+265,198);g.fillText('to jump inside!',dx+265,217);
  // paintings
  PX.forEach((px,i)=>{const x=px-mx;if(x<-200||x>W+200)return;
   g.save();g.globalCompositeOperation='lighter';const lg=g.createLinearGradient(0,30,0,300);lg.addColorStop(0,'rgba(255,230,160,.22)');lg.addColorStop(1,'rgba(255,230,160,0)');g.fillStyle=lg;g.beginPath();g.moveTo(x-12,36);g.lineTo(x+12,36);g.lineTo(x+190,330);g.lineTo(x-190,330);g.fill();g.restore();
@@ -499,7 +499,7 @@ function render(t){const g=ctx;g.setTransform(S*DPR,0,0,S*DPR,0,0);g.clearRect(0
   g.save();g.translate(480*z*z+cx*(1-z*z),270*z*z+cy*(1-z*z));g.scale(sc,sc);g.translate(-cx,-cy);drawMuseum(g,t);const kx=M.x-mx,hop=Math.sin(Math.min(z*2,1)*PI)*-120;drawKid(g,kx+(cx-kx)*Math.min(1,z*1.6),470+hop+(cy-470)*Math.min(1,z*1.6),M.face,M.p,0,1.25*(1-Math.min(1,z*1.4))+.01);g.restore();
   if(z>.75){g.fillStyle=`rgba(255,250,235,${(z-.75)*4})`;g.fillRect(0,0,W,H)}return}
  drawMuseum(g,t);drawKid(g,M.x-museumCam(),470,M.face,M.p,M.mv,1.25);drawMuseumUI(g);
- if(STATE==='title'){g.fillStyle='rgba(30,8,14,.72)';g.fillRect(0,0,W,H);text(g,"Kiwi's Painting Race",480,170,64,'#ffd23f','#2b0f16',undefined,10);g.font=`600 20px ${FONT}`;g.fillStyle='#fff4d6';g.textAlign='center';g.fillText('Walk the museum, jump into a painting, and race!',480,232);
+ if(STATE==='title'){g.fillStyle='rgba(30,8,14,.72)';g.fillRect(0,0,W,H);text(g,"My Loving Painting",480,170,64,'#ffd23f','#2b0f16',undefined,10);g.font=`600 20px ${FONT}`;g.fillStyle='#fff4d6';g.textAlign='center';g.fillText('Walk the museum, jump into a painting, and race!',480,232);
   const s=1+Math.sin(t*4)*.04;g.save();g.translate(480,330);g.scale(s,s);g.fillStyle='#2f8a2a';rr(g,-120,-34,240,68,34);g.fill();text(g,'Tap to play',0,0,30,'#fff');g.restore();
   g.font=`600 15px ${FONT}`;g.fillStyle='#f2d6a0';g.fillText('Keyboard: arrows to walk, Space to jump, 1 2 3 for power-ups, M for music',480,410)}}
 
