@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260" role="img" aria-label="MC Pigeon, a cartoon Brooklyn pigeon in a Santa hat and work boots">
+  <!-- original cartoon mascot: a Brooklyn pigeon MC in a Santa hat and tan work boots -->
+  <defs>
+    <linearGradient id="neck" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4fb38a"/><stop offset=".5" stop-color="#7b5aa6"/><stop offset="1" stop-color="#3f9c7c"/>
+    </linearGradient>
+    <pattern id="mesh" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#555"/></pattern>
+  </defs>
+  <ellipse cx="120" cy="254" rx="78" ry="6" fill="#000" opacity=".18"/>
+
+  <!-- tail feathers -->
+  <path d="M70 190 L36 214 L44 196 L30 200 L62 176 Z" fill="#5f6878"/>
+
+  <!-- little legs -->
+  <rect x="96" y="200" width="8" height="22" rx="4" fill="#e07a6a"/>
+  <rect x="136" y="200" width="8" height="22" rx="4" fill="#e07a6a"/>
+
+  <!-- tan work boots -->
+  <g>
+    <path d="M78 214 h36 v26 h10 q8 0 8 8 v4 h-62 v-12 q0 -6 8 -8 Z" fill="#d9a24a"/>
+    <rect x="70" y="248" width="62" height="7" rx="3" fill="#5a3a1a"/>
+    <rect x="76" y="208" width="40" height="10" rx="5" fill="#7a4a22"/>
+    <path d="M90 222 l14 0 M90 229 l14 0 M90 236 l14 0" stroke="#7a4a22" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M108 214 h36 v26 h10 q8 0 8 8 v4 h-62 v-12 q0 -6 8 -8 Z" fill="#e2ad55" transform="translate(18 0)"/>
+    <rect x="118" y="248" width="62" height="7" rx="3" fill="#5a3a1a" transform="translate(8 0)"/>
+    <rect x="124" y="208" width="40" height="10" rx="5" fill="#7a4a22"/>
+    <path d="M138 222 l14 0 M138 229 l14 0 M138 236 l14 0" stroke="#7a4a22" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- plump body -->
+  <ellipse cx="120" cy="164" rx="60" ry="52" fill="#8e98a8"/>
+  <ellipse cx="124" cy="176" rx="38" ry="36" fill="#b9c2cf"/>
+  <!-- folded wing with dark bars -->
+  <path d="M66 150 C70 128 92 124 104 136 C112 160 104 190 84 198 C70 192 62 172 66 150 Z" fill="#7a8494"/>
+  <path d="M74 168 q14 4 26 -2 M76 180 q12 4 22 -2" stroke="#3a3f4a" stroke-width="5" stroke-linecap="round" fill="none"/>
+
+  <!-- shiny neck -->
+  <path d="M84 120 Q120 142 156 120 L158 134 Q120 156 82 134 Z" fill="url(#neck)"/>
+
+  <!-- gold chain + BK medallion -->
+  <path d="M94 136 Q120 176 146 136" stroke="#e8b931" stroke-width="5" fill="none" stroke-dasharray="7 3" stroke-linecap="round"/>
+  <circle cx="120" cy="164" r="16" fill="#e8b931" stroke="#b8860b" stroke-width="3"/>
+  <text x="120" y="170" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="14" fill="#8a0c1f">BK</text>
+
+<path d="M168 146 C182 150 192 160 194 172 L184 186 C176 176 168 168 162 164 Z" fill="#7a8494"/>
+<g transform="translate(14 14)">
+  <!-- wing holding the mic -->
+  <path d="M172 152 C190 140 198 122 196 108 L210 112 C214 134 200 156 180 172 Z" fill="#7a8494"/>
+  <rect x="196" y="72" width="9" height="40" rx="4" fill="#2b2b2b" transform="rotate(12 200 92)"/>
+  <circle cx="205" cy="66" r="13" fill="#9a9a9a"/>
+  <circle cx="205" cy="66" r="13" fill="url(#mesh)"/>
+  <rect x="192" y="74" width="26" height="5" rx="2" fill="#d4a437" transform="rotate(12 205 76)"/>
+  <ellipse cx="198" cy="108" rx="11" ry="9" fill="#8e98a8"/>
+
+</g>
+  <!-- head -->
+  <circle cx="120" cy="90" r="38" fill="#7d8797"/>
+  <!-- big cartoon eyes -->
+  <circle cx="104" cy="86" r="11" fill="#f08a3a"/><circle cx="136" cy="86" r="11" fill="#f08a3a"/>
+  <circle cx="104" cy="86" r="8" fill="#fff"/><circle cx="136" cy="86" r="8" fill="#fff"/>
+  <circle cx="106" cy="87" r="4.5" fill="#1a1a1a"/><circle cx="134" cy="87" r="4.5" fill="#1a1a1a"/>
+  <circle cx="107.5" cy="85" r="1.5" fill="#fff"/><circle cx="135.5" cy="85" r="1.5" fill="#fff"/>
+  <circle cx="94" cy="102" r="6" fill="#e86a6a" opacity=".35"/><circle cx="146" cy="102" r="6" fill="#e86a6a" opacity=".35"/>
+  <!-- beak -->
+  <ellipse cx="120" cy="98" rx="6" ry="4" fill="#f1f1f1"/>
+  <path d="M112 101 Q120 99 128 101 L120 116 Z" fill="#4a4a52"/>
+  <path d="M114 106 Q120 110 126 106" stroke="#2a2a30" stroke-width="1.5" fill="none"/>
+
+  <!-- santa hat, tilted -->
+  <path d="M80 70 C84 34 120 14 158 22 C182 27 196 44 198 64 L182 66 C178 50 166 44 152 46 C144 58 118 66 80 70Z" fill="#c8102e"/>
+  <circle cx="192" cy="70" r="13" fill="#fff"/>
+  <path d="M74 74 C102 60 140 52 176 54 C180 55 182 66 178 70 C142 70 104 76 78 90 C70 92 66 78 74 74Z" fill="#fff"/>
+  <!-- tiny gold crown on the hat -->
+  <path d="M110 34 l5 10 l7 -12 l7 12 l5 -10 l-2 17 h-20 Z" fill="#e8b931" stroke="#b8860b" stroke-width="2" stroke-linejoin="round" transform="rotate(-12 122 42)"/>
+</svg>
