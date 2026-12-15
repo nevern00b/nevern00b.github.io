@@ -1,6 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P6VC8C4N01"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P6VC8C4N01');
+</script>
+<script>
+/* Portfolio tracking: ?ref= links and clicks. */
+(function(){
+  var ref='';
+  try{ref=new URLSearchParams(location.search).get('ref')||sessionStorage.getItem('pf_ref')||'';
+      if(ref) sessionStorage.setItem('pf_ref',ref);}catch(e){}
+  if(ref){ gtag('set','user_properties',{ref:ref}); }
+  var page=location.pathname.replace(/\/index\.html$/,'/');
+  document.addEventListener('DOMContentLoaded',function(){gtag('event','page_open',{page_name:document.title||page, ref:ref||'(none)'});});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest && e.target.closest('a,button'); if(!a) return;
+    var label=(a.getAttribute('aria-label')||a.textContent||'').replace(/\s+/g,' ').trim().slice(0,80);
+    gtag('event','portfolio_click',{link_text:label, link_url:a.href||'', page_name:document.title||page, ref:ref||'(none)'});
+  },true);
+})();
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Detective Flamingo</title>
