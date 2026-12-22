@@ -29,7 +29,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Detective Flamingo</title>
-<meta name="claude:search" content="A film noir detective game for young readers starring a grizzled flamingo private eye in rainy Miami. Players tap clues in a black-and-white comic-panel laundry room to solve The Case of the Lost Sock, then accuse the dog, Mom or the washing machine, or find out who ate the chicken tikka masala takeout, or who stole Flamingo's own briefcase, while a monocled rhino villain and his greedy robot make mischief. Solving a case earns shrimp treats, and side jobs like bouncer at a kids' nightclub, finding lost pets and a stakeout earn more. Every clue word opens a big reading card with sound dots and a drag slider to sound the word out, with speech. Like a point-and-click whodunit crossed with a phonics reader.">
+<meta name="claude:search" content="A film noir detective game for young readers starring a grizzled flamingo private eye in rainy Miami. Players tap clues in a black-and-white comic-panel laundry room to solve The Case of the Lost Sock, then accuse the dog, Mom or the washing machine, or find out who ate the chicken tikka masala takeout, or who stole Flamingo's own briefcase, or who wrecked a toy car race, while a monocled rhino villain and his greedy robot make mischief. Solving a case earns shrimp treats, and side jobs like bouncer at a kids' nightclub, finding lost pets and a stakeout earn more. Every clue word opens a big reading card with sound dots and a drag slider to sound the word out, with speech. Like a point-and-click whodunit crossed with a phonics reader.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Limelight&family=Special+Elite&display=swap" rel="stylesheet">
@@ -407,6 +407,24 @@ function OFFICESCENE(){
   <g fill="#f3efe6" stroke="#000" stroke-width="1.5"><path d="M760 580q8 -14 20 -4q10 -8 16 4q-14 10 -36 0z"/></g><path d="M766 578q10 -4 20 0" stroke="#1a1a1a" stroke-width="4"/>`+
   BOSSY(690,548,1.15);
 }
+const TRK='#ef8a2e';
+function CAR(x,y,s,c,rot=0){return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M-30 0v-10q0 -6 6 -8l10 -10h22l12 10h10q6 0 6 8v10z" fill="${c}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><path d="M-10 -26l-6 8h14v-8zM6 -26v8h12l-8 -8z" fill="#cfe3f4" stroke="${INK}" stroke-width="1.5"/><path d="M-26 -8h52" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><circle cx="-16" cy="2" r="7" fill="#222" stroke="${INK}" stroke-width="2"/><circle cx="18" cy="2" r="7" fill="#222" stroke="${INK}" stroke-width="2"/><circle cx="-16" cy="2" r="2.5" fill="#bbb"/><circle cx="18" cy="2" r="2.5" fill="#bbb"/></g>`}
+function GCUP(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-22 -60h44q0 34 -22 40q-22 -6 -22 -40z" fill="${GOLD}" stroke="${INK}" stroke-width="2.5"/><path d="M-22 -54q-14 0 -12 12q2 8 14 8M22 -54q14 0 12 12q-2 8 -14 8" stroke="${INK}" stroke-width="3" fill="none"/><rect x="-4" y="-20" width="8" height="12" fill="${GOLD}" stroke="${INK}" stroke-width="2"/><rect x="-16" y="-8" width="32" height="8" rx="2" fill="${GOLD}" stroke="${INK}" stroke-width="2"/><path d="M-12 -54q2 16 8 24" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none"/></g>`}
+function TRACK(d,w=26){return `<path d="${d}" stroke="${INK}" stroke-width="${w+6}" fill="none" stroke-linejoin="round"/><path d="${d}" stroke="${TRK}" stroke-width="${w}" fill="none" stroke-linejoin="round"/><path d="${d}" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-dasharray="10 10" fill="none"/>`}
+function FLAG(x,y,s){let c='';for(let i=0;i<4;i++)for(let j=0;j<3;j++)if((i+j)%2)c+=`<rect x="${i*10}" y="${j*10-60}" width="10" height="10" fill="#111"/>`;return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0v-62" stroke="${INK}" stroke-width="4"/><rect y="-60" width="40" height="30" fill="#fff" stroke="${INK}" stroke-width="2"/>${c}</g>`}
+function RACESCENE(){
+  return ROOM(1000,620,440)+WIN(380,60,200,150)+
+  `<path d="M520 0v40" stroke="#111" stroke-width="4"/><path d="M500 40h40l-6 18h-28z" fill="#222" stroke="#000" stroke-width="2"/><path d="M506 58L330 440H710L534 58z" fill="url(#gCone)"/>
+  <ellipse cx="500" cy="560" rx="460" ry="50" fill="#4c4642" stroke="#000" stroke-width="3"/>
+  <rect x="20" y="300" width="110" height="160" fill="#3a3633" stroke="#000" stroke-width="3"/>`+
+  TRACK('M40 300Q110 300 180 420T330 528L440 532')+TRACK('M505 532L970 532')+
+  `<g stroke="#9fd0ff" stroke-width="3" stroke-linecap="round"><path d="M372 510l8 10l-6 2l8 10M402 512l6 8l-5 3l7 10"/></g>`+
+  CAR(70,292,.9,BLUE,0)+CAR(545,575,.9,RED,165)+`<g stroke="#ddd" stroke-width="3" stroke-linecap="round"><path d="M490 560l-14 -8M494 576l-18 -2"/></g>`+
+  FLAG(950,520,1.1)+`<rect x="860" y="410" width="80" height="30" fill="#5e5955" stroke="#000" stroke-width="3"/><rect x="872" y="380" width="56" height="30" fill="#6b645e" stroke="#000" stroke-width="3"/><path d="M886 380q14 -16 28 0" stroke="${GOLD}" stroke-width="3" stroke-dasharray="4 4" fill="none"/>`+
+  DOG(150,610,.85,{})+CAR(236,566,.7,BLUE,-20)+
+  BOSSY(625,470,.95)+`<g transform="translate(650 588)"><path d="M-10 -6h20l6 6l-6 6h-20l-6 -6z" fill="#9da3a8" stroke="#000" stroke-width="2"/><circle r="4" fill="#4c4642" stroke="#000"/></g>`+
+  ERIESA(770,530,.75)+`<path d="M850 590q8 -14 20 -4q10 -8 16 4q-14 10 -36 0z" fill="#f3efe6" stroke="#000" stroke-width="1.5"/><path d="M856 588q10 -4 20 0" stroke="#1a1a1a" stroke-width="4"/>`;
+}
 function KID(x,y,s,o={}){
   const foot2=o.two?RED:SKIN;
   const arms=o.happy?'M-20 -92q-16 -12 -18 -34M20 -92q16 -12 18 -34':o.reach?'M-20 -92q-14 14 -12 34M20 -92q18 2 34 -6':'M-20 -92q-14 14 -12 34M20 -92q14 14 12 34';
@@ -566,6 +584,13 @@ const ART={
   flash:()=>S(400,250,`<rect width="400" height="250" fill="#cfc4ad"/><rect x="8" y="8" width="384" height="234" fill="none" stroke="#6d6250" stroke-width="4" stroke-dasharray="10 6"/><text x="200" y="40" text-anchor="middle" font-family="Limelight,serif" font-size="22" fill="#5a4f3e">LONG AGO</text><rect y="214" width="400" height="36" fill="#b3a68b"/>`+PETE(120,232,.48)+`<g fill="#7ab6ff"><path d="M150 132q-3 8 0 10q3 -2 0 -10z"/><path d="M160 136q-3 8 0 10q3 -2 0 -10z"/></g>`+SHAW(270,232,.62,{flip:true})+`<path d="M212 136h26q4 0 4 4v18h-34v-18q0 -4 4 -4z" fill="#e6c98a" stroke="#000" stroke-width="2"/><g font-family="Limelight,serif" font-size="20" fill="${CR}"><text x="150" y="80" transform="rotate(-10 150 80)">BONK!</text></g>`),
   justice:()=>S(400,250,`<rect width="400" height="250" fill="#2a2830"/><rect y="214" width="400" height="36" fill="#18171c"/>`+FL(70,236,.62,{brief:true})+PETE(190,234,.66)+SHAW(320,234,.66,{flip:true})),
   happy3:()=>S(400,250,ROOM(400,250,214)+WIN(150,18,100,74)+SHAW(60,234,.58,{})+PETE(170,234,.64,{lunch:true})+BOSSY(260,234,.55)+FL(340,238,.64,{flip:true,tip:true,brief:true})),
+  race:()=>S(400,250,ROOM(400,250,214)+TRACK('M20 120Q60 120 100 180T200 218L390 220',14)+CAR(40,116,.55,RED,0)+CAR(160,212,.5,BLUE,-8)+FLAG(370,218,.7)+KID(110,240,.8,{happy:true})),
+  crash:()=>S(400,250,ROOM(400,250,214)+TRACK('M10 218L170 220',14)+TRACK('M230 220L390 220',14)+CAR(210,150,.8,RED,140)+`<g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M170 170l-20 -6M172 186l-24 2M180 150l-16 -14"/></g><text x="230" y="100" font-family="Limelight,serif" font-size="30" fill="${P}" stroke="#000" stroke-width="1" transform="rotate(-8 230 100)">CRASH!</text>`+KID(70,240,.85,{mad:true})),
+  lineup4:()=>{let l='';for(let i=0;i<6;i++)l+=`<path d="M0 ${40+i*32}H400" stroke="#4a4a52" stroke-width="2"/>`;
+    return S(400,250,`<rect width="400" height="250" fill="#24242a"/>${l}<rect y="226" width="400" height="24" fill="#141417"/>`+DOG(70,228,.6,{})+ERIESA(205,228,.78)+BOSSY(330,228,.85))},
+  botask:()=>S(400,250,ROOM(400,250,214)+BOSSY(260,232,1)+FL(110,236,.7,{mag:true})),
+  botcup:()=>S(400,250,ROOM(400,250,214)+BOSSY(200,232,1)+GCUP(272,150,.9)+TRACK('M60 226L150 226',12)+FL(340,238,.64,{flip:true})),
+  win4:()=>S(400,250,ROOM(400,250,214)+TRACK('M0 220L400 220',14)+FLAG(250,218,.7)+CAR(280,212,.5,RED,0)+KID(140,236,.9,{happy:true})+GCUP(140,60,.6)+BOSSY(40,236,.45)+FL(340,238,.6,{flip:true,tip:true})),
   dream:()=>S(400,250,`<rect width="400" height="250" fill="#2b2927"/>`+FL(92,240,.56,{sleep:true})+`<rect x="20" y="170" width="150" height="14" fill="#3a3633" stroke="#000" stroke-width="3"/><rect x="30" y="184" width="130" height="66" fill="#2a2725" stroke="#000" stroke-width="3"/><text x="118" y="70" font-family="Limelight,serif" font-size="18" fill="#e9e6df">Z z z</text><g fill="#1b1a20" stroke="${P}" stroke-width="3"><circle cx="150" cy="118" r="6"/><circle cx="168" cy="98" r="10"/></g><path d="M196 34q20 -30 60 -18q30 -24 70 -4q40 4 40 42q22 30 0 60q12 40 -34 52q-20 30 -66 16q-40 22 -66 -10q-36 -8 -28 -50q-24 -36 24 -88z" fill="#1b1a20" stroke="${P}" stroke-width="4"/>`+SHAW(250,206,.6,{})+BOSSY(338,206,.62)),
   foiled:()=>S(400,250,`<rect width="400" height="250" fill="#1d1c22"/><path d="M0 0h400v250H0z" fill="url(#gCone)" opacity=".3"/><rect y="214" width="400" height="36" fill="#121216"/>`+SHAW(150,230,.72,{})+BOSSY(290,230,.75)+`<g font-family="Limelight,serif" font-size="24" fill="${P}" stroke="#000" stroke-width="1"><text x="20" y="50" transform="rotate(-10 20 50)">STOMP!</text></g>`),
   villains:()=>S(400,200,`<rect width="400" height="200" fill="#1d1c22"/><rect y="176" width="400" height="24" fill="#121216"/>`+SHAW(150,190,.6,{})+BOSSY(290,190,.66)),
@@ -591,6 +616,10 @@ function RINGS(c){return c.clues.map(k=>{const [x,y,w,h]=k.hs,[cx,cy]=k.r,f=stat
 const ICON={
   cat:()=>S(100,100,CAT(46,94,.75)),
   bag:()=>S(100,100,BAG(50,92,1)),
+  gap:()=>S(100,100,TRACK('M4 60L38 60',14)+TRACK('M62 60L96 60',14)),
+  nut:()=>S(100,100,`<path d="M30 30h40l14 20l-14 20h-40l-14 -20z" fill="#9da3a8" stroke="#000" stroke-width="3"/><circle cx="50" cy="50" r="10" fill="#4c4642" stroke="#000" stroke-width="2"/>`),
+  zap:()=>S(100,100,`<path d="M56 10l-30 44h20l-8 36l34 -50h-22z" fill="#9fd0ff" stroke="#000" stroke-width="3" stroke-linejoin="round"/>`),
+  cup:()=>S(100,100,GCUP(50,90,1)),
   glass:()=>S(100,100,`<g fill="#e9eef4" stroke="#000" stroke-width="2.5"><path d="M20 70l22 -40l10 44z"/><path d="M56 76l18 -30l10 30z"/><path d="M40 86l14 -10l6 12z"/></g>`),
   bit:()=>S(100,100,`<circle cx="50" cy="50" r="32" fill="#b8b0a0" stroke="#000" stroke-width="4"/><path d="M26 40l8 10l8 -10l8 10l8 -10l8 10l8 -10M26 62l8 -10l8 10l8 -10l8 10l8 -10l8 10" stroke="#000" stroke-width="3" fill="none"/>`),
   fluff:()=>S(100,100,`<path d="M20 60q10 -26 30 -14q14 -20 30 0q10 18 -10 28q-34 10 -50 -14z" fill="#f3efe6" stroke="#000" stroke-width="3"/><path d="M34 54q14 -8 24 2" stroke="#1a1a1a" stroke-width="8" fill="none"/>`),
@@ -627,7 +656,7 @@ const WDEF={
   paw:['paw','p:puh aw:aw'], mud:['mud','m:mmm u:uh d:duh'], red:['red','r:ruh e:eh d:duh'],
   bin:['bin','b:buh i:ih n:nnn'], lint:['lint','l:lll i:ih n:nnn t:tuh'], wet:['wet','w:wuh e:eh t:tuh'],
   hum:['hum','h:huh u:uh m:mmm'], ten:['ten','t:tuh e:eh n:nnn'], washer:['washer','w:wuh a:ah sh:shh er:er'],
-  cat:['cat','c:kuh a:aah t:tuh'], cup:['cup','c:kuh u:uh p:puh'], glass:['glass','g:guh l:lll a:aah ss:sss'], bit:['bit','b:buh i:ih t:tuh'], fluff:['fluff','f:fff l:lll u:uh ff:fff'], map:['map','m:mmm a:aah p:puh'], gunk:['gunk','g:guh u:uh nk:nk'], lunch:['lunch','l:lll u:uh n:nnn ch:ch'], box:['box','b:buh o:ah x:ks'], top:['top','t:tuh o:ah p:puh'], tub:['tub','t:tuh u:uh b:buh'], beep:['beep','b:buh ee:ee p:puh'], big:['big','b:buh i:ih g:guh'], wag:['wag','w:wuh a:aah g:guh'], hop:['hop','h:huh o:ah p:puh'], bun:['bun','b:buh u:uh n:nnn'], bag:['bag','b:buh a:aah g:guh'], sink:['sink','s:sss i:ih n:nnn k:kuh'], dad:['Dad','D:duh a:aah d:duh'], bot:['bot','b:buh o:ah t:tuh'], rag:['rag','r:ruh a:aah g:guh'], lid:['lid','l:lll i:ih d:duh'], fish:['fish','f:fff i:ih sh:shh'], bed:['bed','b:buh e:eh d:duh'], shrimp:['shrimp','sh:shh r:ruh i:ih m:mmm p:puh'],
+  cat:['cat','c:kuh a:aah t:tuh'], cup:['cup','c:kuh u:uh p:puh'], gap:['gap','g:guh a:aah p:puh'], nut:['nut','n:nnn u:uh t:tuh'], zap:['zap','z:zzz a:aah p:puh'], glass:['glass','g:guh l:lll a:aah ss:sss'], bit:['bit','b:buh i:ih t:tuh'], fluff:['fluff','f:fff l:lll u:uh ff:fff'], map:['map','m:mmm a:aah p:puh'], gunk:['gunk','g:guh u:uh nk:nk'], lunch:['lunch','l:lll u:uh n:nnn ch:ch'], box:['box','b:buh o:ah x:ks'], top:['top','t:tuh o:ah p:puh'], tub:['tub','t:tuh u:uh b:buh'], beep:['beep','b:buh ee:ee p:puh'], big:['big','b:buh i:ih g:guh'], wag:['wag','w:wuh a:aah g:guh'], hop:['hop','h:huh o:ah p:puh'], bun:['bun','b:buh u:uh n:nnn'], bag:['bag','b:buh a:aah g:guh'], sink:['sink','s:sss i:ih n:nnn k:kuh'], dad:['Dad','D:duh a:aah d:duh'], bot:['bot','b:buh o:ah t:tuh'], rag:['rag','r:ruh a:aah g:guh'], lid:['lid','l:lll i:ih d:duh'], fish:['fish','f:fff i:ih sh:shh'], bed:['bed','b:buh e:eh d:duh'], shrimp:['shrimp','sh:shh r:ruh i:ih m:mmm p:puh'],
 };
 const WORDS={};
 for(const k in WDEF){const [say,spec]=WDEF[k];WORDS[k]={say,s:spec.split(' ').map(p=>p.split(':'))}}
@@ -762,6 +791,39 @@ const CASES=[{
     {art:'flash',cap:'Long ago, a baby croc had a {lunch} box.',who:'pete',say:'Shawlock bonked me and took my lunch! I want him to pay. For his chaos. And for my lunch.'},
     {art:'justice',cap:'So we went to see Shawlock. Together.',who:'fl',say:'Shawlock. You owe this croc a lunch.',who2:'sh',say2:'Curses! Fine. One lunch.'},
     {art:'happy3',cap:'I got my coat back. Pete got his lunch.',who:'fl',say:'Case closed. Next time, just call me, Pete.'},
+  ],
+},
+{
+  id:'race',place:'The living room race track',end:'win4',key:'zap',scene:RACESCENE,decoyLine:'Ha! Wrong! Let me make it harder. Meet a new suspect: the cat.',
+  title:'The Case of the Toy Car Race',blurb:'Race day. A broken track. A missing gold cup. Somebody wanted to win.',
+  intro:[
+    {art:'office',cap:'The phone rang. It was race day.',who:'fl',say:'A car race? I am more of a walker.'},
+    {art:'race',cap:'The big toy car race. In the living room.',who:'kid',say:'My red car is the fastest!'},
+    {art:'crash',cap:'Then, crash! The red car fell off the track.',who:'kid',say:'Somebody broke the track! And the gold cup is gone!'},
+    {art:'lineup4',cap:'Three suspects at the race.',who:'fl',say:'{Gus} the {dog}. Eriesa the Emu. And Bossy the {bot}.'},
+  ],
+  sceneCap:'The race track. Orange. Fast. Broken. Tap a pink ring to look for a clue.',
+  clues:[
+    {id:'gap',w:'gap',hs:[435,495,80,75],r:[472,532],t:'A {gap} in the track. Somebody pulled it apart.',q:'No car can jump that. Not even a fast one.'},
+    {id:'zap',w:'zap',hs:[340,490,90,70],r:[388,522],t:'{Zap} marks on the track. Something with a battery was here.',q:'Batteries. Hmm. Who runs on batteries?'},
+    {id:'nut',w:'nut',hs:[600,560,90,55],r:[650,588],t:'A metal {nut} on the rug. It is not from a toy car.',q:'Toy cars do not have nuts like that. Robots do.'},
+    {id:'cup',w:'cup',hs:[850,330,100,110],r:[900,385],t:'The gold {cup} is gone! It was the prize for the race.',q:'Somebody wanted that shiny cup. Bad.'},
+    {id:'fluff',w:'fluff',hs:[820,555,100,50],r:[868,582],t:'Emu {fluff} by the finish line. Eriesa came to watch.',q:'She cheers very loud. But is she a sneak?'},
+    {id:'dog',w:'dog',hs:[60,500,180,110],r:[150,555],t:'{Gus} the {dog} has a blue car. It is wet. It was not in the race.',q:'Gus just likes to chew. He is not a racer.'},
+    {id:'bot',w:'bot',hs:[560,300,130,170],r:[625,380],t:'Bossy the {bot} says, "Beep. Bossy was charging all day."',q:'Charging all day? Then why is he missing a nut?'},
+  ],
+  ask:'Who broke the track and took the gold cup?',
+  suspects:[
+    {id:'dog',name:'{Gus} the {dog}',pick:'It was Gus!',art:()=>S(220,170,`<rect width="220" height="170" fill="#2a2a30"/>`+DOG(90,150,1,{})),no:'Gus only had a blue car. It was not even in the race. Think again, partner.'},
+    {id:'em',name:'Eriesa the Emu',pick:'It was Eriesa!',art:()=>S(220,170,`<rect width="220" height="170" fill="#2a2a30"/>`+ERIESA(100,250,.95)),no:'Eriesa came to cheer. Emus do not run on batteries. Think again, partner.'},
+    {id:'bot',name:'Bossy the {bot}',pick:'It was Bossy!',art:()=>S(220,170,`<rect width="220" height="170" fill="#2a2a30"/>`+BOSSY(110,160,.85)),yes:true},
+    {id:'cat',decoy:true,name:'The {cat}',pick:'It was the cat!',art:()=>S(220,170,`<rect width="220" height="170" fill="#2a2a30"/>`+CAT(110,160,1.35)),no:'The cat was asleep in the toy box. Shawlock just put her in the line up. Think again, partner.'},
+  ],
+  reveal:[
+    {art:'botask',cap:'I rolled up to Bossy.',who:'fl',say:'Bossy. You are missing a {nut}.'},
+    {art:'botcup',cap:'Behind Bossy: the gold {cup}. And the missing track.',who:'bo',say:'Beep. Bossy wanted the gold cup. It is so shiny!'},
+    {art:'foiled',cap:'Far away, a rhino stomped his foot.',who:'sh',say:'Bossy! You got caught again?',who2:'bo',say2:'Beep. Sorry, boss.'},
+    {art:'win4',cap:'We fixed the track. The race went again.',who:'kid',say:'My red car won! Zoom!',who2:'fl',say2:'Case closed. Now that is fast.'},
   ],
 }];
 const WHO={fl:['Detective Flamingo'],kid:['The kid'],sh:['Shawlock'],bo:['Bossy'],dad:['Dad'],pete:['Pete Aloha'],em:['Eriesa']};

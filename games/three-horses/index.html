@@ -100,25 +100,39 @@ body.adv #advX{display:grid}
 #endbar[hidden]{display:none}
 .big{width:84px;height:84px;border-radius:50%;border:4px solid var(--ink);background:#fff;display:grid;place-items:center;box-shadow:0 5px 0 var(--ink);cursor:pointer;padding:0}
 .big.again{background:#ff5a4e}
+.big.replay{width:120px;height:120px;background:#3ccf6e;margin-top:-18px;display:flex;flex-direction:column;gap:0;font:700 20px/1 'Fredoka',system-ui,sans-serif;color:#fff}
+.big.replay svg{width:58px;height:58px}
+#endbar{align-items:center}
 .big svg{width:46px;height:46px}
 .tip{display:none;font-size:13px;margin:0}
 @media (orientation:portrait) and (max-width:700px){.tip{display:block}}
 @media (max-width:520px){.item{width:66px;height:72px}.item svg{width:38px;height:38px}.go{flex-basis:100%;height:64px}}
-@media (orientation:landscape) and (max-height:540px){
-:root{--w:min(calc(100vw - 170px),calc((var(--vh) - 16px) * 1.5))}
-body{flex-direction:row;gap:10px;padding:8px}
-.top{width:auto;flex-direction:column;order:0;gap:8px}
-.top h1{display:none}
-.pill{flex-direction:column;height:auto;padding:4px;gap:0;border-radius:24px;font-size:18px}
-.pill svg{width:30px;height:30px}
-.stage{order:1;border-width:4px;border-radius:20px;box-shadow:0 5px 0 #c9970f}
-.tray{order:2;width:auto;flex-direction:column;flex-wrap:nowrap;gap:6px}
-.item,.go{width:68px;height:min(68px,calc((var(--vh) - 40px) / 4));border-radius:18px;box-shadow:0 4px 0 var(--ink);border-width:3px;padding:2px}
-.item svg{width:34px;height:34px}
-.item span,.gol{display:none}
-.go{flex:none;padding:0}
-.go svg{width:40px;height:40px}
-.tip{display:none}
+/* full-screen world, controls float over it */
+body{display:block;padding:0}
+.stage{position:fixed;inset:0;width:auto;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;background:#8fdcff}
+body.adv .stage{background:#2b2250}
+body.adv #scene,body.adv #poolH,body.adv #poolFront,body.adv #horses,body.adv #ext{visibility:hidden}
+.top{position:fixed;top:max(10px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));width:auto;z-index:5;pointer-events:none}
+.top>*{pointer-events:auto}
+.top h1{color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:0 3px 0 var(--ink);pointer-events:none}
+.tray{position:fixed;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));width:auto;z-index:5;pointer-events:none;flex-wrap:nowrap}
+.tray>*{pointer-events:auto}
+.tip{display:none!important}
+#advX{top:max(70px,calc(env(safe-area-inset-top) + 64px))}
+body.adv .tray{opacity:0;visibility:hidden}
+body.adv .tray>*{pointer-events:none}
+body.side .top{right:auto;bottom:max(10px,env(safe-area-inset-bottom));flex-direction:column;justify-content:center;gap:8px}
+body.side .top h1{display:none}
+body.side .pill{flex-direction:column;height:auto;padding:4px;gap:0;border-radius:24px;font-size:18px}
+body.side .pill svg{width:30px;height:30px}
+body.side .tray{left:auto;right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));bottom:max(10px,env(safe-area-inset-bottom));flex-direction:column;justify-content:center;gap:8px}
+body.side .item,body.side .go{width:70px;height:min(70px,calc((var(--vh) - 50px) / 4));border-radius:18px;box-shadow:0 4px 0 var(--ink);border-width:3px;padding:2px}
+body.side .item svg{width:34px;height:34px}
+body.side .item span,body.side .gol{display:none}
+body.side .go{flex:none;padding:0}
+body.side .go svg{width:40px;height:40px}
+body.side #advX{top:10px;left:auto;right:10px}
+@media (max-width:520px){body:not(.side) .tray{flex-wrap:wrap;padding:0 10px}}
 }
 .h{cursor:grab}
 .bob{animation:bob 2.6s ease-in-out infinite}
@@ -166,6 +180,7 @@ body{flex-direction:row;gap:10px;padding:8px}
 <main class="stage" id="stage">
   <svg id="w" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid meet" font-family="Fredoka, system-ui, sans-serif">
     <defs>
+      <linearGradient id="gSkyU" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="800"><stop offset="0" stop-color="#4fc0ff"/><stop offset="1" stop-color="#d4f3ff"/></linearGradient>
       <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fc0ff"/><stop offset="1" stop-color="#d4f3ff"/></linearGradient>
       <linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f9fe6"/><stop offset="1" stop-color="#6fd6ff"/></linearGradient>
       <linearGradient id="gMt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a0f5"/><stop offset="1" stop-color="#8a6fd6"/></linearGradient>
@@ -174,6 +189,7 @@ body{flex-direction:row;gap:10px;padding:8px}
       <radialGradient id="gGlow"><stop offset="0" stop-color="#b8ffff" stop-opacity="1"/><stop offset="1" stop-color="#7dfcff" stop-opacity="0"/></radialGradient>
       <clipPath id="poolClip"><rect x="774" y="622" width="384" height="148" rx="22"/></clipPath>
     </defs>
+    <g id="ext"></g>
     <g id="scene"></g>
     <g id="poolH"></g>
     <g id="poolFront" clip-path="url(#poolClip)">
@@ -189,6 +205,7 @@ body{flex-direction:row;gap:10px;padding:8px}
   <button class="ib" id="advX" aria-label="Back home" title="Back home"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 4 3 15h4v12h7v-8h4v8h7V15h4z"/></svg></button>
   <div id="endbar" hidden>
     <button class="big" id="bHome" aria-label="Back home" title="Back home"><svg viewBox="0 0 32 32" fill="#2b2250"><path d="M16 4 3 15h4v12h7v-8h4v8h7V15h4z"/></svg></button>
+    <button class="big replay" id="bReplay" aria-label="Play again" title="Play again"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M38,24 A14,14 0 1 1 30,11.5"/><path d="M27,4 L32,12 L23,15" /></svg><span>Again!</span></button>
     <button class="big again" id="bAgain" aria-label="Another adventure" title="Another adventure"><svg viewBox="0 0 48 48"><path d="M4,42 L18,18 L26,30 L32,22 L44,42Z" fill="#fff"/><path d="M18,18 V5 L29,9 L18,13" fill="#ffd23f" stroke="#fff" stroke-width="2"/></svg></button>
   </div>
 </main>
@@ -349,6 +366,15 @@ function setArt(o,opt){o.opt=opt||{};o.art.innerHTML=horseSVG(o.k,o.opt,++uid)}
 function place(o){o.el.setAttribute('transform',`translate(${o.x.toFixed(1)} ${o.y.toFixed(1)})`);o.flip.setAttribute('transform',`scale(${(o.s*o.dir).toFixed(3)} ${o.s.toFixed(3)})`);if(o.tag)o.tag.setAttribute('transform',`translate(0 ${(-240*o.s-30).toFixed(1)})`)}
 function jump(o,cls){cls=cls||'jump';o.hop.classList.remove(cls);void o.hop.getBoundingClientRect();o.hop.classList.add(cls)}
 
+const EXT=`<rect x="-3000" y="-3000" width="7200" height="6800" fill="url(#gSkyU)"/><circle cx="-260" cy="140" r="0"/>`
+ +`<path d="M-1100,640 L-760,360 L-520,540 L-300,400 L-40,640Z" fill="#c4cdf5"/><path d="M1100,480 L1330,320 L1520,450 L1760,340 L2100,480Z" fill="#c4cdf5"/>`
+ +`<rect x="1190" y="470" width="3000" height="150" fill="url(#gSea)"/>${[0,1,2,3,4,5].map(i=>`<path class="wave" style="animation-delay:-${i*.5}s" d="M${1240+i*170},${500+(i%3)*36} q15,-10 30,0 t30,0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>`).join('')}`
+ +`<rect x="1190" y="602" width="3000" height="3400" fill="#ffe39b"/><path d="M1190,604 H4190" stroke="#fff" stroke-width="6" opacity=".7"/>`
+ +`<rect x="-3000" y="612" width="3000" height="3400" fill="#7ad957"/><path d="M-3000,640 H0" stroke="#93e56d" stroke-width="10"/>`
+ +`<rect x="-10" y="790" width="612" height="3200" fill="#7ad957"/><rect x="596" y="790" width="3600" height="3200" fill="#ffe39b"/>`
+ +[[-120,690],[-260,740],[-400,670],[-90,860],[250,880],[-330,900],[480,940]].map(([x,y],i)=>i%2?`<path d="M${x},${y} l4,-12 l4,12 l5,-9 l2,9" stroke="#4fb83a" stroke-width="3" fill="none" stroke-linecap="round"/>`:`<circle cx="${x}" cy="${y}" r="6" fill="${['#ff6fa8','#ffd23f','#fff'][i%3]}"/>`).join('')
+ +`<g transform="translate(-200 560)"><rect x="-12" y="0" width="22" height="120" rx="8" fill="#8a5a2b"/><circle cx="-14" cy="-6" r="48" fill="#3fae4a"/><circle cx="26" cy="-20" r="44" fill="#4cc35a"/></g>`
+ +`<g transform="translate(1360 700)"><ellipse rx="50" ry="14" fill="#f5c76a"/><path d="M-40,-4 Q0,-40 40,-4" fill="#ff8fb8"/></g>`;
 function sceneHTML(){
  let s=`<rect width="1200" height="800" fill="url(#gSky)"/><circle cx="1092" cy="92" r="70" fill="#fff3a8" opacity=".5"/><circle cx="1092" cy="92" r="48" fill="#ffd84a"/>`;
  [[60,120,1,70],[420,70,.8,95],[760,150,1.1,80],[1000,230,.7,110]].forEach((c,i)=>s+=`<g class="cloud" style="animation-duration:${c[3]}s;animation-delay:-${i*19+5}s"><g transform="translate(${c[0]} ${c[1]}) scale(${c[2]})" fill="#fff"><ellipse cx="0" cy="0" rx="60" ry="24"/><circle cx="-22" cy="-14" r="24"/><circle cx="16" cy="-20" r="30"/></g></g>`);
@@ -1003,9 +1029,14 @@ const ART={
 const MOM2=MOM.split('#5a3218').join('#2b1d14').replace('#3ddc97','#ff8fb8');
 const DAD=MOM.replace('<path d="M-30,-208 Q-34,-246 0,-246 Q34,-246 30,-208 L32,-176 Q20,-170 18,-196 Q0,-206 -18,-196 Q-20,-170 -32,-176Z" fill="#5a3218"/>','').replace('#3ddc97','#4aa8ff').split('#5a3218').join('#3a2a1a');
 const IVY={skin:'#e8b48c',hair:'#1d1a2e',eye:'#5a3a1a',shirt:'#4aa8ff',stripe:'#ffd23f',shorts:'#2b2250'};
-async function lakeTrip(){
+let racing0=false;
+const PARENT_LINES=["Aren't they cute?","What are they chasing?","Who are they waving at?","Such big imaginations!","Milo, who won? ...A horse? Of course.","Is that a horse? No, just a pigeon.","More pasta, please!","I think they need a nap. I need a nap.","Ivy, are you galloping?","Did someone say gelato?","Look how fast they run! I'm tired just watching.","Are you two racing invisible horses again?"];
+function lakeTripBG(){
  const fac=(x,w,c,h)=>`<rect x="${x}" y="${560-h}" width="${w}" height="${h}" fill="${c}"/><path d="M${x-6},${560-h} H${x+w+6} L${x+w-6},${548-h} H${x+6}Z" fill="#c8553d"/>${Array.from({length:Math.floor(w/44)*Math.floor((h-40)/60)},(_,i)=>{const cols=Math.floor(w/44),cx=x+14+(i%cols)*44,cy=560-h+24+Math.floor(i/cols)*60;return `<rect x="${cx}" y="${cy}" width="18" height="30" fill="#5a3a2a"/><rect x="${cx-8}" y="${cy}" width="7" height="30" fill="#3f9a5a"/><rect x="${cx+19}" y="${cy}" width="7" height="30" fill="#3f9a5a"/>`}).join('')}`;
  svg(T_BG+`<path d="M-10,420 L120,300 L260,380 L420,250 L600,370 L780,260 L960,360 L1120,280 L1210,330 V440 H-10Z" fill="#8fb8a6"/><path d="M-10,430 L180,330 L340,410 L520,320 L700,420 L880,330 L1060,410 L1210,360 V460 H-10Z" fill="#5f9a78"/><rect y="440" width="1200" height="120" fill="#3aa0d8"/>${[0,1,2,3,4].map(i=>`<path class="wave" style="animation-delay:-${i*.4}s" d="M${420+i*80},${470+(i%2)*40} q12,-6 24,0 t24,0" stroke="#bfe9ff" stroke-width="4" fill="none" stroke-linecap="round"/>`).join('')}<path d="M560,500 h70 l-10,14 h-50z" fill="#fff"/><path d="M595,500 V470 L615,496Z" fill="#fff"/>`+fac(0,130,'#ffd36b',240)+fac(130,110,'#f7b2b7',200)+fac(240,130,'#ff9f6b',260)+fac(830,130,'#ffe3a3',250)+fac(960,110,'#f4a259',210)+fac(1070,140,'#e8c07a',270)+`<rect y="545" width="1200" height="260" fill="#ead8b2"/>${Array.from({length:9},(_,i)=>`<path d="M${-40+i*160},800 L${170+i*95},560" stroke="#dcc79c" stroke-width="3"/>`).join('')}<path d="M0,620 H1200 M0,700 H1200" stroke="#dcc79c" stroke-width="3"/><ellipse cx="640" cy="652" rx="340" ry="92" fill="none" stroke="#d2b886" stroke-width="10" stroke-dasharray="20 16"/>`);
+}
+async function lakeTripRace(){racing0=false;
+ lakeTripBG();
  const run=svg('');const items=[];
  const fountain=svg(`<ellipse cx="0" cy="0" rx="74" ry="20" fill="#b8b0a0"/><ellipse cx="0" cy="-6" rx="64" ry="15" fill="#5fc4ee"/><rect x="-10" y="-60" width="20" height="54" fill="#cfc8b8"/><ellipse cx="0" cy="-62" rx="30" ry="9" fill="#b8b0a0"/><path d="M0,-66 Q-20,-100 -34,-60 M0,-66 Q20,-100 34,-60 M0,-66 V-96" stroke="#bfefff" stroke-width="5" fill="none" stroke-linecap="round"/>`,run);setT(fountain,640,645);items.push({el:fountain,get y(){return 645}});
  const CX=640,CY=652,RX=340,RY=92;
@@ -1013,22 +1044,29 @@ async function lakeTrip(){
  const R=ah('red',0,0,.6,1,{},run),B=ah('blue',0,0,.6,1,{},run),P=ah('poo',0,0,.6,1,{},run);
  const st=Math.PI/2;onTrack(R,st-.5,.6);onTrack(B,st-.25,.6);onTrack(P,st,.6);[R,B,P].forEach(o=>items.push(o));
  const mkKid=(look,th)=>{const g=svg(kidSVG(look),run);const o={el:g,hop:g.querySelector('.hop'),x:0,y:0,s:.36,dir:1,th};const put=()=>{o.x=CX+(RX+40)*Math.cos(o.th);o.y=CY+(RY+30)*Math.sin(o.th);g.setAttribute('transform',`translate(${o.x.toFixed(1)} ${o.y.toFixed(1)}) scale(.5)`)};o.put=put;put();items.push(o);return o};
- const KI=mkKid(MILO,st+.9),EZ=mkKid(IVY,st+1.3);
+ const KI=mkKid(MILO,st+.9),EZ=mkKid(IVY,st+1.3);KI.g=KI.el;
+ const dg=svg(PICKLES);dg.setAttribute('transform','translate(905 770) scale(.42)');const DG={g:dg,hop:dg.querySelector('.hop'),x:905,y:770,s:.17,dir:1};
+ FAM={k:KI,d:DG,busy:false};{const tk0=T;KI.el.style.cursor='pointer';dg.style.cursor='pointer';
+  KI.el.addEventListener('pointerdown',e=>{if(T!==tk0||FAM.busy||racing0)return;e.stopPropagation();hiKid(rnd(["Hi, horses!","Hi, Mr. Poo!","Hi, Mr. Red! Hi, Mr. Blue!"])).catch(()=>{})});
+  dg.addEventListener('pointerdown',e=>{if(T!==tk0||racing0)return;e.stopPropagation();bork()})}
  const sortRun=()=>{items.slice().sort((a,b)=>a.y-b.y).forEach(o=>run.appendChild(o.el))};sortRun();
  const ppl=[[MOM,1020,'mom'],[DAD,1100,'dad'],[MOM2,1175,'mom2']].map(([h,x,k])=>{const g=svg(h);g.setAttribute('transform',`translate(${x} 790) scale(.55)`);return{k,x,y:790,s:.56,dir:1}});
  svg(`<line x1="1100" y1="760" x2="1100" y2="560" stroke="#fff" stroke-width="6"/><path d="M990,590 Q1100,500 1210,590Z" fill="#e8463c"/><path d="M1060,590 Q1100,510 1140,590Z" fill="#fff"/><rect x="985" y="716" width="215" height="84" fill="#fff"/>${Array.from({length:14},(_,i)=>`<rect x="${985+(i%7)*31}" y="${716+Math.floor(i/7)*42}" width="15" height="21" fill="#e8463c" opacity=".8"/>`).join('')}${[1020,1100,1170].map(x=>`<ellipse cx="${x}" cy="718" rx="26" ry="8" fill="#fff" stroke="#ddd" stroke-width="2"/><path d="M${x-14},716 q4,-6 8,0 t8,0 t8,0" stroke="#f2c94c" stroke-width="5" fill="none"/>`).join('')}`);
  const glasses=ppl.map(p=>{const g=svg(`<path d="M-8,-30 H8 Q8,-14 0,-12 Q-8,-14 -8,-30Z" fill="#a3183c" stroke="#fff" stroke-width="2"/><path d="M0,-12 V0 M-7,0 H7" stroke="#fff" stroke-width="3"/>`);const gx=p.x+26;setT(g,gx,716);return{g,gx,p}});
  const sip=async(i,line)=>{const{g,gx,p}=glasses[i];say(p.k,line||"Aren't they cute?",p);await anim(500,k=>setT(g,gx-18*k,716-50*k,` rotate(${(-30*k).toFixed(0)})`));await wt(500);await anim(500,k=>setT(g,gx-18+18*k,666+50*k,` rotate(${(-30+30*k).toFixed(0)})`))};
+ const sipping=[0,0,0];let lastLine='';
+ const sipT=async(i)=>{if(sipping[i])return;sipping[i]=1;let l;do{l=rnd(PARENT_LINES)}while(l===lastLine);lastLine=l;try{await sip(i,l)}catch(_){}sipping[i]=0};
+ ppl.forEach((p,i)=>{const hit=svg(`<rect x="${p.x-38}" y="${p.y-150}" width="76" height="160" fill="transparent"/>`);hit.style.cursor='pointer';const tkp=T;hit.addEventListener('pointerdown',e=>{if(T!==tkp||racing0)return;e.stopPropagation();sipT(i)})});
  let kt=0,kidsRun=true;const tkk=T;
  const kidLoop=()=>{if(T!==tkk||!kidsRun)return;kt++;KI.th+=.03;EZ.th+=.032;KI.put();EZ.put();if(kt%14===0){jump(KI);jump(EZ)}sortRun();requestAnimationFrame(kidLoop)};
- await banner('Lake Village!');
+ await banner('Piazza race!');
  KI.el.classList.add('waving');EZ.el.classList.add('waving');
- await sy('milo',"Ivy, look! The horses are here!",KI);
+ await sy('milo',"Ivy, look! The horses are here!",KI);bork();await wt(900);
  await sy('ivy',"Whoa! Real horses! Hi, horses!",EZ);
  await sip(0);await sip(1);
- await sy('red',"Race around the piazza! As many laps as we can!",R);
+ await sy('red',"Race around the piazza! Most laps wins!",R);
  await sy('blue',"Ten seconds. Loser buys the gelato.",B);
- await sy('poo',"You're on! Tap tap tap to make me run!",P);
+ await sy('poo',"You're on! Tap tap tap super fast to make me run!",P);
  KI.el.classList.remove('waving');EZ.el.classList.remove('waving');
  const big=svg(`<text x="640" y="320" text-anchor="middle" font-size="150" font-weight="700" fill="#fff" stroke="#2b2250" stroke-width="10" paint-order="stroke"></text>`).firstChild;
  for(const c of ['3','2','1','Go!']){big.textContent=c;tn(c==='Go!'?880:440,c==='Go!'?880:440,.2,'triangle',.15);await wt(700)}
@@ -1038,29 +1076,125 @@ async function lakeTrip(){
  kidLoop();
  let taps=0,shown=0,last=0;const hn=hint(P.x,P.y-110);
  const tap=svg(`<rect x="-60" y="-60" width="1320" height="920" fill="transparent"/>`).firstChild;tap.style.cursor='pointer';
- let racing=true;tap.addEventListener('pointerdown',()=>{if(T!==tkk||!racing)return;taps++;hn.setAttribute('opacity',0);tn(380+taps%5*40,560,.08,'triangle',.1);lp[0].textContent=taps});
- const RR=.9,RB=.75;let saidMid=false,cheer=0;
+ let racing=true;racing0=true;tap.addEventListener('pointerdown',()=>{if(T!==tkk||!racing)return;taps++;hn.setAttribute('opacity',0);tn(380+taps%5*40,560,.08,'triangle',.1);lp[0].textContent=Math.floor(taps/4)});
+ const RR=.85,RB=.75;let saidMid=false,cheer=0;
  await anim(10000,(k,r)=>{const t=r*10,dt=Math.max(0,r-last)*10;last=r;shown+=(taps-shown)*Math.min(1,dt*6);
-  onTrack(P,st+shown*2*Math.PI,.6);onTrack(R,st-.5+RR*t*2*Math.PI,.6);onTrack(B,st-.25+RB*t*2*Math.PI,.6);
+  onTrack(P,st+shown*Math.PI/2,.6);onTrack(R,st-.5+RR*t*2*Math.PI,.6);onTrack(B,st-.25+RB*t*2*Math.PI,.6);
   lp[1].textContent=Math.floor(RR*t);lp[2].textContent=Math.floor(RB*t);tm.textContent=Math.ceil(10-t);
   if(t>2&&cheer===0){cheer=1;say('milo',"Go, Mr. Poo, go!",KI)}if(t>5&&!saidMid){saidMid=true;sip(2).catch(()=>{})}if(t>7&&cheer===1){cheer=2;say('ivy',"Faster! Faster!",EZ)}},lin);
- racing=false;tap.remove();hn.remove();tm.textContent='0';
- await anim(600,k=>{shown+=(taps-shown)*k;onTrack(P,st+shown*2*Math.PI,.6)});
- const win=taps>Math.floor(RR*10);
+ racing=false;racing0=false;tap.remove();hn.remove();tm.textContent='0';kidsRun=false;
+ await anim(600,k=>{shown+=(taps-shown)*k;onTrack(P,st+shown*Math.PI/2,.6)});
+ const laps=Math.floor(taps/4),win=taps/4>RR*10;
+ // kids hop on Red and Blue
+ const ride=async(kid,h,dx)=>{const x0=kid.x,y0=kid.y;await anim(700,k=>{kid.x=x0+(h.x-x0)*k;kid.y=y0+(h.y-8-y0)*k-Math.sin(k*Math.PI)*60;kid.el.setAttribute('transform',`translate(${kid.x.toFixed(1)} ${kid.y.toFixed(1)}) scale(.5)`)});
+  kid.el.setAttribute("transform",`translate(${(dx*h.dir).toFixed(0)} -62) scale(.42)`);kid.el.classList.add("rider");h.hop.insertBefore(kid.el,h.hop.firstChild);kid.x=h.x;kid.y=h.y-90;kid.s=.36;const i=items.indexOf(kid);if(i>=0)items.splice(i,1);jump(h)};
+ await Promise.all([mv(R,450,600,900,0,true),mv(B,830,600,900,0,true),mv(P,640,700,900,0,true)]);R.dir=1;B.dir=-1;P.dir=1;[R,B,P].forEach(place);sortRun();
+ await Promise.all([ride(KI,R,-16),ride(EZ,B,-16)]);sortRun();
+ await sy('milo',"Giddy up, Mr. Red!",KI);
+ await sy('ivy',"Mr. Blue, you're so bouncy!",EZ);
  sfx.cheer();
  if(win){
-  await sy('poo',`${taps} laps! I win! I'm the piazza champion!`,P);
+  await sy('poo',`${laps} laps! I win! I'm the piazza champion!`,P);
   await sy('red',"Wow, Poo! You were zooming!",R);
   await sy('blue',"I let you win. Obviously. I'll get the gelato.",B);
  }else{
-  await sy('poo',"Phew! So close! That was SO fun!",P);
+  await sy('poo',"Phew! So close! Tap even faster next time!",P);
   await sy('red',"Great race, Poo! Let's go again sometime!",R);
   await sy('blue',"Gelato's on you, buddy.",B);
  }
  await sy('milo',"Yay! Again! Again!",KI);
  await sip(0);
- kidsRun=false;board.remove();
+ board.remove();
  return {P,title:win?'Mr. Poo wins the race!':'What a great race!'};
+}
+
+/* ---------- Lake Village: pick a game, gelato match ---------- */
+const GF={straw:'#ff8fb8',choc:'#8a4b2a',pist:'#9bd96a',van:'#fff1c4',blue:'#9a8af0'};
+const GFK=Object.keys(GF);
+const GT=['sprinkles','fudge','cherry','wafer'];
+function scoopSVG(c,y){return `<g transform="translate(0 ${y})"><path d="M-50,8 Q-54,-44 0,-50 Q54,-44 50,8 Q40,20 30,10 Q20,24 8,12 Q-4,24 -16,12 Q-28,22 -38,10 Q-46,18 -50,8Z" fill="${c}" stroke="#2b2250" stroke-width="4"/><ellipse cx="-18" cy="-28" rx="12" ry="6" fill="#fff" opacity=".45"/></g>`}
+function gelatoSVG(sc,tp){
+ let s=`<path d="M-58,0 L-44,92 H44 L58,0Z" fill="#fff" stroke="#2b2250" stroke-width="5"/><path d="M-50,30 H50 M-46,60 H46" stroke="#ff5a4e" stroke-width="8"/>`;
+ sc.forEach((f,i)=>s+=scoopSVG(GF[f],-6-i*56));
+ const top=-6-(Math.max(sc.length,1)-1)*56-50;
+ if(sc.length){
+  if(tp.includes('fudge'))s+=`<path d="M-40,${top+18} Q-30,${top+40} -20,${top+20} Q-10,${top+46} 2,${top+16} Q14,${top+42} 24,${top+18} Q34,${top+36} 42,${top+20} Q20,${top} -40,${top+18}Z" fill="#5a2e14"/>`;
+  if(tp.includes('sprinkles'))s+=Array.from({length:9},(_,i)=>`<rect x="${-34+i*8}" y="${top+8+(i*7)%22}" width="4" height="12" rx="2" fill="${['#ff4f8b','#ffd23f','#3ddc97','#4aa8ff'][i%4]}" transform="rotate(${(i*47)%90-45} ${-32+i*8} ${top+14+(i*7)%22})"/>`).join('');
+  if(tp.includes('wafer'))s+=`<rect x="14" y="${top-34}" width="16" height="56" rx="4" fill="#e8b25a" stroke="#2b2250" stroke-width="3" transform="rotate(20 22 ${top})"/>`;
+  if(tp.includes('cherry'))s+=`<path d="M0,${top-6} Q6,${top-34} 18,${top-40}" stroke="#3a7a2a" stroke-width="4" fill="none"/><circle cx="0" cy="${top-4}" r="14" fill="#e8253c" stroke="#2b2250" stroke-width="3"/>`;
+ }
+ return s;
+}
+const GTI={sprinkles:`<g>${[0,1,2,3,4].map(i=>`<rect x="${-14+i*6}" y="${-8+(i%2)*8}" width="4" height="11" rx="2" fill="${['#ff4f8b','#ffd23f','#3ddc97','#4aa8ff','#ff9f1c'][i]}"/>`).join('')}</g>`,fudge:`<path d="M-18,-8 Q-12,14 -6,-2 Q0,18 6,-2 Q12,12 18,-8Z" fill="#5a2e14"/>`,cherry:`<path d="M0,-4 Q4,-20 12,-22" stroke="#3a7a2a" stroke-width="3" fill="none"/><circle cx="0" cy="2" r="11" fill="#e8253c"/>`,wafer:`<rect x="-6" y="-20" width="12" height="40" rx="3" fill="#e8b25a" stroke="#2b2250" stroke-width="2" transform="rotate(20)"/>`};
+function lakeTripKids(){
+ const KI={el:svg(kidSVG(MILO))},EZ={el:svg(kidSVG(IVY))},dg=svg(PICKLES);
+ [[KI,40,520],[EZ,1160,520]].forEach(([o,x,y])=>{o.g=o.el;o.hop=o.el.querySelector('.hop');o.x=x;o.y=y;o.s=.36;o.dir=1;o.el.setAttribute('transform',`translate(${x} ${y}) scale(.5)`)});
+ dg.setAttribute('transform','translate(100 528) scale(.42)');const DG={g:dg,hop:dg.querySelector('.hop'),x:100,y:528,s:.17,dir:1};
+ FAM={k:KI,d:DG,busy:false};const tk=T;KI.el.style.cursor='pointer';dg.style.cursor='pointer';
+ KI.el.addEventListener('pointerdown',e=>{e.stopPropagation();if(T!==tk||FAM.busy)return;hiKid(rnd(["Hi, horses!","Yum, gelato!","Hi, Mr. Poo!"])).catch(()=>{})});
+ dg.addEventListener('pointerdown',e=>{e.stopPropagation();if(T!==tk)return;bork()});
+ return {KI,EZ};
+}
+async function lakeTrip(){
+ lakeTripBG();
+ await banner('Lake Village!');
+ const tk=T;talk('poo',"Lake Village! Should we race around the piazza, or make gelato?");
+ const card=(x,ttl,art,col)=>svg(`<g transform="translate(${x} 430)"><rect x="-190" y="-200" width="380" height="330" rx="34" fill="#fff" stroke="#2b2250" stroke-width="8"/><rect x="-160" y="-170" width="320" height="200" rx="20" fill="${col}"/>${art}<text y="92" text-anchor="middle" font-size="44" font-weight="700" fill="#2b2250">${ttl}</text><rect x="-190" y="-200" width="380" height="330" fill="transparent"/></g>`);
+ const a=card(380,'Race!',`<ellipse cx="0" cy="-40" rx="130" ry="44" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="18 14"/><g transform="translate(-40 0) scale(.32)">${horseSVG('poo',{},++uid)}</g><g transform="translate(60 -10) scale(.28)">${horseSVG('red',{},++uid)}</g>`,'#ead8b2');
+ const b=card(820,'Gelato!',`<g transform="translate(0 -20) scale(.9)">${gelatoSVG(['straw','pist','choc'],['cherry','sprinkles'])}</g>`,'#bfe9ff');
+ [a,b].forEach(g=>{g.style.cursor='pointer';g.classList.add('bob')});
+ const pick=await new Promise(res=>[a,b].forEach((g,i)=>g.addEventListener('pointerdown',e=>{e.stopPropagation();if(T!==tk)return;sfx.boing();res(i)})));
+ clearBubs();L.adv.innerHTML='';
+ return pick?gelato():lakeTripRace();
+}
+async function gelato(){
+ lakeTripBG();
+ svg(`<rect x="560" y="210" width="620" height="300" fill="#fff4e0" stroke="#2b2250" stroke-width="6"/>${Array.from({length:8},(_,i)=>`<path d="M${560+i*77.5},210 h77.5 v40 q-38.75,30 -77.5,0Z" fill="${i%2?'#fff':'#3ccf6e'}" stroke="#2b2250" stroke-width="4"/>`).join('')}<text x="870" y="300" text-anchor="middle" font-size="46" font-weight="700" fill="#e8463c">GELATO</text><rect x="610" y="350" width="520" height="140" rx="14" fill="#dff4ff" stroke="#2b2250" stroke-width="5"/>${Object.values(GF).map((c,i)=>`<rect x="${628+i*100}" y="420" width="84" height="56" rx="8" fill="#c8ccd8"/><path d="M${632+i*100},424 Q${640+i*100},380 ${670+i*100},384 Q${700+i*100},378 ${708+i*100},424Z" fill="${c}" stroke="#2b2250" stroke-width="3"/>`).join('')}<path d="M620,360 L700,360 L640,420Z" fill="#fff" opacity=".5"/>`);
+ const {KI,EZ}=lakeTripKids();
+ const P=ah('poo',300,500,.55,1),R=ah('red',150,500,.5,1),B=ah('blue',440,500,.5,-1);
+ const panel=svg(`<rect x="-60" y="500" width="1320" height="320" fill="#6fc2e8"/><rect x="-60" y="500" width="1320" height="18" fill="#2b2250" opacity=".2"/><rect x="40" y="540" width="250" height="250" rx="26" fill="#fff" stroke="#2b2250" stroke-width="6"/><text x="165" y="582" text-anchor="middle" font-size="30" font-weight="700" fill="#2b2250">Make this!</text>`);
+ await hiKid("Ivy, look! The horses are getting gelato!");
+ await sy('ivy',"I want a cherry on mine!",EZ);
+ await sy('red',"A gelato contest! Whoever's matches the picture best wins!",R);
+ await sy('blue',"I'm basically a gelato genius.",B);
+ const need=GFK.slice().sort(()=>Math.random()-.5).slice(0,3),needT=GT.slice().sort(()=>Math.random()-.5).slice(0,2);
+ const tgt=svg(`<g transform="translate(165 740) scale(.75)">${gelatoSVG(need,needT)}</g>`);
+ let sc=[],tp=[],busy=false;
+ const mine=svg('');setT(mine,640,700);
+ const draw=()=>{mine.innerHTML=gelatoSVG(sc,tp)+sc.map((f,i)=>`<circle cy="${-30-i*56}" r="46" fill="transparent" data-i="${i}"/>`).join('');tbs.forEach(t=>t.ring.setAttribute('opacity',tp.includes(t.k)?1:0))};
+ const fbs=GFK.map((f,i)=>{const g=svg(`<circle r="38" fill="#fff" stroke="#2b2250" stroke-width="5"/><g transform="translate(0 22) scale(.62)">${scoopSVG(GF[f],-20)}</g>`);setT(g,330+i*90,500+0);g.style.cursor='pointer';return {k:f,g}});
+ fbs.forEach((b,i)=>setT(b.g,800+(i%3)*90,i<3?560:650));
+ const tbs=GT.map((k,i)=>{const g=svg(`<circle r="38" fill="#fff" stroke="#2b2250" stroke-width="5"/><g transform="scale(1.3)">${GTI[k]}</g><circle class="rg" r="44" fill="none" stroke="#3ccf6e" stroke-width="7" opacity="0"/>`);setT(g,800+(i%2)*90+(i<2?0:180)*0,740);g.style.cursor='pointer';return {k,g,ring:g.querySelector('.rg')}});
+ tbs.forEach((t,i)=>setT(t.g,800+i*90,740));fbs.forEach((b,i)=>{if(i>=3)setT(b.g,845+(i-3)*90,650)});
+ const serve=svg(`<circle r="62" fill="#ff5a4e" stroke="#2b2250" stroke-width="6"/><g transform="translate(0 6) scale(.42)">${gelatoSVG(['van'],[])}</g><text y="90" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">Serve!</text><circle r="70" fill="transparent"/>`);setT(serve,1110,600);serve.style.cursor='pointer';
+ draw();
+ const tkg=T;
+ fbs.forEach(b=>b.g.addEventListener('pointerdown',e=>{e.stopPropagation();if(T!==tkg||busy||sc.length>=3)return;sc.push(b.k);sfx.pop();draw();burst(640,700-56*sc.length,'spark',3)}));
+ tbs.forEach(t=>t.g.addEventListener('pointerdown',e=>{e.stopPropagation();if(T!==tkg||busy)return;const j=tp.indexOf(t.k);if(j>=0)tp.splice(j,1);else tp.push(t.k);sfx.pop();draw()}));
+ mine.addEventListener('pointerdown',e=>{const i=e.target.getAttribute&&e.target.getAttribute('data-i');if(i===null||T!==tkg||busy)return;e.stopPropagation();if(+i!==sc.length-1)return;sc.pop();tn(500,300,.1,'sine',.1);draw()});
+ const waitServe=()=>new Promise(res=>{const f=e=>{e.stopPropagation();if(T!==tkg||busy||!sc.length)return;serve.removeEventListener('pointerdown',f);res()};serve.addEventListener('pointerdown',f)});
+ let sv=waitServe();
+ await sy('poo',"Tap the flavors, bottom scoop first! Then the toppings! Tap the top scoop to take it off.",P);
+ const score=()=>{let m=0;for(let i=0;i<3;i++)if(sc[i]===need[i])m++;GT.forEach(k=>{if(tp.includes(k)===needT.includes(k))m++});return Math.round(100*m/7)};
+ const rs=78+Math.floor(Math.random()*5),bs=80+Math.floor(Math.random()*6);
+ let won=false;
+ while(!won){
+  await (sv||waitServe());sv=null;busy=true;sfx.whoosh();const ps=score();
+  const bd=svg(`<rect x="360" y="110" width="480" height="270" rx="30" fill="#fff" stroke="#2b2250" stroke-width="7"/>${[['#ff5a4e'],['#4aa8ff'],['#a8703a']].map((c,i)=>`<circle cx="410" cy="${170+i*76}" r="24" fill="${c[0]}"/><rect x="450" y="${154+i*76}" width="260" height="32" rx="16" fill="#eee6f8"/><rect class="br" x="450" y="${154+i*76}" width="0" height="32" rx="16" fill="${c[0]}"/><text class="bt" x="790" y="${182+i*76}" text-anchor="middle" font-size="34" font-weight="700" fill="#2b2250">0%</text>`).join('')}`);
+  const brs=bd.querySelectorAll('.br'),bts=bd.querySelectorAll('.bt'),vals=[rs,bs,ps];
+  await anim(1600,k=>vals.forEach((v,i)=>{brs[i].setAttribute('width',(260*v/100*k).toFixed(0));bts[i].textContent=Math.round(v*k)+'%'}));
+  if(ps>Math.max(rs,bs)){won=true;sfx.cheer();burst(640,560,'spark',12);
+   await sy('red',"My scoops all fell over! Yours is perfect, Poo!",R);
+   await sy('blue',"Mine has extra... style. Fine. You win.",B);
+   await sy('poo',"I'm the gelato champion! Brain freeze! Hee hee!",P);
+   await sy('milo',"Can I have the next one?",KI);
+   bd.remove();
+  }else{
+   await sy('poo',"So close! Let's look at the picture and try again!",P);
+   bd.remove();busy=false;
+  }
+ }
+ return {P,title:'Mr. Poo, gelato champion!'};
 }
 
 ART.co=`<rect width="320" height="260" fill="#8fe0ff"/><path d="M0,120 L80,50 L160,110 L240,40 L320,100 V140 H0Z" fill="#5f9a78"/><rect y="130" width="320" height="50" fill="#3aa0d8"/><rect x="0" y="80" width="90" height="120" fill="#ffd36b"/><rect x="240" y="70" width="80" height="130" fill="#f7b2b7"/><rect y="180" width="320" height="80" fill="#ead8b2"/><ellipse cx="160" cy="214" rx="40" ry="11" fill="#b8b0a0"/><rect x="154" y="180" width="12" height="30" fill="#cfc8b8"/><circle cx="100" cy="230" r="14" fill="#a8703a"/><circle cx="220" cy="232" r="14" fill="#ff5a4e"/>`;
@@ -1195,18 +1329,22 @@ async function pickTrip(){
  return new Promise(res=>pins.forEach((g,i)=>g.addEventListener('pointerdown',e=>{e.stopPropagation();if(T!==tk||g._done)return;g._done=1;sfx.boing();res(i)})));
 }
 
-async function startAdv(){
- if(T)return;A();clearBubs();const tk={};T=tk;
+let lastRun=null;
+async function startAdv(again){
+ if(T)return;again=again===true&&lastRun;A();clearBubs();const tk={};T=tk;
  if(drag){drag.h.el.classList.remove('lift');drag.h.busy=false;drag=null}
  document.body.classList.add('adv');L.adv.style.display='';L.adv.innerHTML='';$('#endbar').hidden=true;
  try{
-  FAM=null;const i=await pickTrip();if(T!==tk)return;L.adv.innerHTML='';
-  let run=SPOTS[i].fn;
-  if(!run){let j;do{j=Math.floor(Math.random()*ADV.length)}while(j===lastAdv);lastAdv=j;run=ADV[j]}
-  else{await fly(SPOTS[i].name);L.adv.innerHTML='';clearBubs()}
+  FAM=null;let run;
+  if(again){run=lastRun}
+  else{const i=await pickTrip();if(T!==tk)return;L.adv.innerHTML='';
+   run=SPOTS[i].fn;
+   if(!run){let j;do{j=Math.floor(Math.random()*ADV.length)}while(j===lastAdv);lastAdv=j;run=ADV[j]}
+   else{await fly(SPOTS[i].name);L.adv.innerHTML='';clearBubs()}
+   lastRun=run}
   const res=await run();if(T!==tk)return;const P=res.P||res,ttl=res.title||'Mr. Poo saves the day!';
   setArt(P,{...P.opt,medal:true});jump(P);confetti();stars++;updStars();save();
-  const g=svg(`<g class="ban"><rect x="290" y="50" width="620" height="110" rx="55" fill="#ffd23f" stroke="#2b2250" stroke-width="7"/><path d="${STAR}" transform="translate(350 105) scale(3)" fill="#fff" stroke="#2b2250" stroke-width="1.6"/><text x="625" y="124" text-anchor="middle" font-size="50" font-weight="700" fill="#2b2250">${ttl}</text></g>`);
+  const g=svg(`<g class="ban"><rect x="240" y="50" width="720" height="110" rx="55" fill="#ffd23f" stroke="#2b2250" stroke-width="7"/><path d="${STAR}" transform="translate(300 105) scale(3)" fill="#fff" stroke="#2b2250" stroke-width="1.6"/><text x="635" y="${ttl.length>20?120:124}" text-anchor="middle" font-size="${Math.min(50,Math.floor(1020/ttl.length))}" font-weight="700" fill="#2b2250">${ttl}</text></g>`);
   say('poo',"Another day, another hay-ro!",P);
   if(FAM)setTimeout(()=>{if(T===tk&&FAM)hiKid("Yay, Mr. Poo!").catch(()=>{})},2600);
   $('#endbar').hidden=false;
@@ -1217,6 +1355,19 @@ $('#go').addEventListener('click',startAdv);
 $('#advX').addEventListener('click',endAdv);
 $('#bHome').addEventListener('click',endAdv);
 $('#bAgain').addEventListener('click',()=>{endAdv();startAdv()});
+$('#bReplay').addEventListener('click',()=>{endAdv();startAdv(true)});
+
+/* ---------- full-screen fit: the 1200x800 world sits in the space the controls leave free ---------- */
+function fit(){
+ const Wd=innerWidth,Ht=innerHeight,adv=document.body.classList.contains('adv');
+ const side=Wd/Ht>1.7&&Ht<700;document.body.classList.toggle('side',side);
+ let sf;
+ if(side)sf=adv?{x:76,y:0,w:Wd-76,h:Ht}:{x:76,y:0,w:Wd-76-90,h:Ht};
+ else sf=adv?{x:0,y:0,w:Wd,h:Ht}:{x:0,y:62,w:Wd,h:Ht-62-(Wd<520?160:104)};
+ const k=Math.min(sf.w/1200,sf.h/800),ox=sf.x+(sf.w-1200*k)/2,oy=side?sf.y+(sf.h-800*k)/2:sf.y+(sf.h-800*k)*.85;
+ W.setAttribute('viewBox',`${(-ox/k).toFixed(1)} ${(-oy/k).toFixed(1)} ${(Wd/k).toFixed(1)} ${(Ht/k).toFixed(1)}`);
+}
+addEventListener('resize',fit);new MutationObserver(fit).observe(document.body,{attributes:true,attributeFilter:['class']});
 
 /* ---------- settings, saving, loop ---------- */
 function updStars(){$('#starN').textContent=stars}
@@ -1228,7 +1379,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(snap()))}catch(e){}}
 const DEF={red:{x:420,y:250,zone:'home',happy:82,tummy:70},blue:{x:530,y:250,zone:'home',happy:64,tummy:58},poo:{x:880,y:760,zone:'pool',slot:0,happy:90,tummy:30}};
 let nextChat=0,nextBlink=0,last=0,acc=0,saveAcc=0;
 function init(s){
- L.scene.innerHTML=sceneHTML();
+ L.scene.innerHTML=sceneHTML();$('#ext').innerHTML=EXT;fit();
  if(s){stars=+s.stars||0;snd=s.snd!==false;voice=s.voice!==false}
  updStars();updBtns();
  hs=['red','blue','poo'].map(k=>{
